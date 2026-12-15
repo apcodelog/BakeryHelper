@@ -1,0 +1,20 @@
+[
+  {
+    "firstName": "Astrid",
+    "lastName": "Lindqvist",
+    "email": "astrid.lindqvist@lantmannen.test",
+    "phone": "070-123 45 67"
+  },
+  {
+    "firstName": "Erik",
+    "lastName": "Söderberg",
+    "email": "erik.soderberg@norrmejerier.test",
+    "phone": "073-987 65 43"
+  },
+  {
+    "firstName": "Hilde",
+    "lastName": "Nygaard",
+    "email": "hilde.nygaard@fjellmat.test",
+    "phone": "076-555 12 34"
+  }
+]
