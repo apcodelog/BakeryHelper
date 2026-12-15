@@ -15,8 +15,17 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <Panel Background="#FF161616">
+        <Grid ColumnDefinitions="150,*">
+            <Border Background="#1D1D1D" Padding="10">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Bakery Helper" />
+                    <Button Content="Ingredienser" />
+                    <Button Content="Leverantörer" />
+                </StackPanel>
+            </Border>
+            <UserControl Grid.Column="1" Content="{Binding CurrentView}" />
+        </Grid>
+    </Panel>
 
 </Window>

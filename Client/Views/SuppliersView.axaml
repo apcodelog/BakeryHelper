@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.SuppliersView"
+             x:DataType="vm:SuppliersViewModel">
+
+  <Design.DataContext>
+    <vm:SuppliersViewModel></vm:SuppliersViewModel>
+  </Design.DataContext>
+
+  <Grid>
+    <Grid RowDefinitions="30,*" Margin="10">
+      <Grid Grid.Row="0" ColumnDefinitions="150, *, 100">
+        <TextBlock Text="Företagsnamn" />
+        <TextBlock Grid.Column="1" Text="E-post kontaktperson" />
+      </Grid>
+      <ScrollViewer Grid.Row="1">
+        <ItemsControl ItemsSource="{Binding Suppliers}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid Grid.Row="0" ColumnDefinitions="150, *, 100">
+                <TextBlock Text="{Binding CompanyName}" />
+                <TextBlock Grid.Column="1" Text="{Binding Email}" />
+                <Button Grid.Column="2" Content="Mer info" Command="{Binding $parent[UserControl].DataContext.ShowSupplierDetailsCommand}" CommandParameter="{Binding Id}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+
+    <StackPanel IsVisible="{Binding IsInfoBoxVisible}"
+      Background="#AD4E4E4E">
+      <Border Padding="20" Margin="200 40" Background="#4E4E4E">
+        <StackPanel>
+          <TextBox Text="{Binding SelectedSupplier.CompanyName}" />
+          <TextBox Text="{Binding SelectedSupplier.AddressLine}" />
+          <TextBox Text="{Binding SelectedSupplier.PostalCode}" />
+          <TextBox Text="{Binding SelectedSupplier.City}" />
+          <TextBox Text="{Binding SelectedSupplier.Country}" />
+          <TextBlock Text="Kontaktperson" />
+          <TextBox Text="{Binding SelectedSupplier.Name}" />
+          <TextBox Text="{Binding SelectedSupplier.Email}" />
+          <TextBox Text="{Binding SelectedSupplier.Phone}" />
+          <Button Content="Spara ändringar" />
+          <Button Content="Stäng" Command="{Binding HideSupplierDetailsCommand}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </Grid>
+
+</UserControl>
