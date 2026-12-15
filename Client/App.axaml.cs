@@ -7,6 +7,7 @@ using Client.Helpers;
 using Client.ViewModels;
 using Client.Views;
 using Infrastructure.Data;
+using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,7 +31,7 @@ public partial class App : Application
         builder.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
         collection.AddDbContext<BakeryDbContext>(options =>
         {
-            options.UseNpgsql(builder.Configuration.GetConnectionString("pgsql"));
+            options.UseNpgsql(builder.Configuration.GetConnectionString("pgsql-debug"));
             options.LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Information);
         });
 

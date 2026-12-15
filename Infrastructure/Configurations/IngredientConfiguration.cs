@@ -21,7 +21,7 @@ public class IngredientConfiguration : IEntityTypeConfiguration<Ingredient>
             .HasPrecision(18,2);
         builder.Property(c => c.CurrentQuantity).HasColumnName("currentquantity")
             .HasPrecision(18,3);
-        builder.Property(c => c.CurrentQuantity).HasColumnName("ordertriggerquantity")
+        builder.Property(c => c.OrderTriggerQuantity).HasColumnName("ordertriggerquantity")
             .HasPrecision(18,3);
         builder.Property(c => c.SupplierId).HasColumnName("supplier_id");
         builder.Property(c => c.UnitId).HasColumnName("unit_id");

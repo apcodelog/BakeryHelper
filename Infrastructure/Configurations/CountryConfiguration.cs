@@ -16,12 +16,5 @@ public class CountryConfiguration : IEntityTypeConfiguration<Country>
             .HasMaxLength(60).IsUnicode(false).IsRequired();
         
         builder.HasIndex(c => c.Name).IsUnique();
-
-        builder
-            .HasMany(c => c.Cities)
-            .WithOne(c => c.Country)
-            .HasForeignKey(f => f.CountryId)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

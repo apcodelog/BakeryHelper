@@ -14,13 +14,14 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
         builder.Property(c => c.Id).HasColumnName("id");
         builder.Property(c => c.Code).HasColumnName("postalcode")
             .HasMaxLength(10).IsUnicode(false).IsRequired();
+        builder.Property(c => c.CityId).HasColumnName("city_id");
         
         builder.HasIndex(c => c.Code).IsUnique();
 
         builder
-            .HasMany(p => p.Addresses)
-            .WithOne(a => a.PostalCode)
-            .HasForeignKey(f => f.PostalCodeId)
+            .HasOne(p => p.City)
+            .WithMany()
+            .HasForeignKey(p => p.CityId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
     }

@@ -14,13 +14,14 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
         builder.Property(c => c.Id).HasColumnName("id");
         builder.Property(c => c.Name).HasColumnName("name")
             .HasMaxLength(60).IsUnicode(false).IsRequired();
+        builder.Property(c => c.CountryId).HasColumnName("country_id");
         
         builder.HasIndex(c => c.Name).IsUnique();
 
         builder
-            .HasMany(c => c.PostalCodes)
-            .WithOne(p => p.City)
-            .HasForeignKey(f => f.CityId)
+            .HasOne(c => c.Country)
+            .WithMany()
+            .HasForeignKey(c => c.CountryId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
     }

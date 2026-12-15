@@ -1,0 +1,5 @@
+[
+    { "name": "Lantmännen AB", "contactInfoId": 1, "addressId": 1},
+    { "name": "Norrmejerier AB", "contactInfoId": 2, "addressId": 2},
+    { "name": "Fjellmat AS", "contactInfoId": 3, "addressId": 3}
+]

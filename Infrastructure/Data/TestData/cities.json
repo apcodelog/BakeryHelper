@@ -1,0 +1,5 @@
+[
+    { "name": "Göteborg", "countryId": 1 },
+    { "name": "Umeå", "countryId": 1 },
+    { "name": "Oslo", "countryId": 2 }
+]

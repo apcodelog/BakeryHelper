@@ -1,0 +1,65 @@
+[
+  {
+    "itemNumber": "73849201",
+    "name": "Standardmjölk 3%, 10 L Bag-in-Box",
+    "price": 135.00,
+    "currentQuantity": 8.0,
+    "orderTriggerQuantity": 3.0,
+    "supplierId": 2,
+    "unitId": 3
+  },
+  {
+    "itemNumber": "73758124",
+    "name": "Smör Osaltat 82%, 10 kg block",
+    "price": 945.00,
+    "currentQuantity": 5.0,
+    "orderTriggerQuantity": 2.0,
+    "supplierId": 2,
+    "unitId": 3
+  },
+  {
+    "itemNumber": "73194058",
+    "name": "Vetemjöl Special, 25 kg säck",
+    "price": 245.50,
+    "currentQuantity": 15.0,
+    "orderTriggerQuantity": 5.0,
+    "supplierId": 1,
+    "unitId": 3
+  },
+  {
+    "itemNumber": "73602849",
+    "name": "Färsk Jäst för söta degar, 500 g",
+    "price": 24.00,
+    "currentQuantity": 20.0,
+    "orderTriggerQuantity": 8.0,
+    "supplierId": 1,
+    "unitId": 3
+  },
+  {
+    "itemNumber": "73517392",
+    "name": "Ägg Frigående inomhus M/L, 180-pack (6 flak)",
+    "price": 465.00,
+    "currentQuantity": 4.0,
+    "orderTriggerQuantity": 2.0,
+    "supplierId": 1,
+    "unitId": 3
+  },
+  {
+    "itemNumber": "73928410",
+    "name": "Strösocker, 25 kg säck",
+    "price": 310.00,
+    "currentQuantity": 12.0,
+    "orderTriggerQuantity": 4.0,
+    "supplierId": 1,
+    "unitId": 3
+  },
+  {
+    "itemNumber": "73409176",
+    "name": "Mörk Blockchoklad 70% (pellets), 5 kg",
+    "price": 589.00,
+    "currentQuantity": 6.0,
+    "orderTriggerQuantity": 2.0,
+    "supplierId": 3,
+    "unitId": 3
+  }
+]
