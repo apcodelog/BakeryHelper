@@ -18,7 +18,7 @@ public class ContactInfoConfiguration : IEntityTypeConfiguration<ContactInfo>
         builder.Property(c => c.Email).HasColumnName("email")
             .HasMaxLength(128).IsUnicode(false).IsRequired();
         builder.Property(c => c.Phone).HasColumnName("phone")
-            .HasMaxLength(10).IsUnicode(false).IsRequired();
+            .HasMaxLength(15).IsUnicode(false).IsRequired();
         
         builder.HasIndex(c => c.Email).IsUnique();        
     }

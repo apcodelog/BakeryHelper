@@ -33,7 +33,7 @@ public class SeedData
         data = JsonSerializer.Deserialize<List<T>>(jsonData, jsonOptions);
 
         if (data == null)
-            Console.WriteLine("Failed to get data from file name: " + fileName);
+            throw new Exception("Failed to get data from file name: " + fileName);
         
         return data != null;
     }

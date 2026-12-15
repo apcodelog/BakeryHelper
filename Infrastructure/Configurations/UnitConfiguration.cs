@@ -9,7 +9,7 @@ public class UnitConfiguration : IEntityTypeConfiguration<Unit>
 {
     public void Configure(EntityTypeBuilder<Unit> builder)
     {
-        builder.ToTable("postalcodes");
+        builder.ToTable("units");
 
         builder.Property(c => c.Id).HasColumnName("id");
         builder.Property(c => c.Name).HasColumnName("name");
