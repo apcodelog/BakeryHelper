@@ -12,19 +12,23 @@
   </Design.DataContext>
 
   <Grid>
-    <Grid RowDefinitions="30,*" Margin="10">
-      <Grid Grid.Row="0" ColumnDefinitions="150, *, 100">
+    <Grid RowDefinitions="45, 30,*" Margin="10">
+      <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
+        <TextBox PlaceholderText="Skriv företagsnamn" />
+        <Button Content="Sök" />
+      </StackPanel>
+      <Grid Grid.Row="1" ColumnDefinitions="150, *, 100">
         <TextBlock Text="Företagsnamn" />
         <TextBlock Grid.Column="1" Text="E-post kontaktperson" />
       </Grid>
-      <ScrollViewer Grid.Row="1">
-        <ItemsControl ItemsSource="{Binding Suppliers}">
+      <ScrollViewer Grid.Row="2">
+        <ItemsControl ItemsSource="{Binding Items}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <Grid Grid.Row="0" ColumnDefinitions="150, *, 100">
                 <TextBlock Text="{Binding CompanyName}" />
                 <TextBlock Grid.Column="1" Text="{Binding Email}" />
-                <Button Grid.Column="2" Content="Mer info" Command="{Binding $parent[UserControl].DataContext.ShowSupplierDetailsCommand}" CommandParameter="{Binding Id}" />
+                <Button Grid.Column="2" Content="Mer info" Command="{Binding $parent[UserControl].DataContext.ShowItemDetailsCommand}" CommandParameter="{Binding Id}" />
               </Grid>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
@@ -36,17 +40,17 @@
       Background="#AD4E4E4E">
       <Border Padding="20" Margin="200 40" Background="#4E4E4E">
         <StackPanel>
-          <TextBox Text="{Binding SelectedSupplier.CompanyName}" />
-          <TextBox Text="{Binding SelectedSupplier.AddressLine}" />
-          <TextBox Text="{Binding SelectedSupplier.PostalCode}" />
-          <TextBox Text="{Binding SelectedSupplier.City}" />
-          <TextBox Text="{Binding SelectedSupplier.Country}" />
+          <TextBox Text="{Binding SelectedItem.CompanyName}" />
+          <TextBox Text="{Binding SelectedItem.AddressLine}" />
+          <TextBox Text="{Binding SelectedItem.PostalCode}" />
+          <TextBox Text="{Binding SelectedItem.City}" />
+          <TextBox Text="{Binding SelectedItem.Country}" />
           <TextBlock Text="Kontaktperson" />
-          <TextBox Text="{Binding SelectedSupplier.Name}" />
-          <TextBox Text="{Binding SelectedSupplier.Email}" />
-          <TextBox Text="{Binding SelectedSupplier.Phone}" />
+          <TextBox Text="{Binding SelectedItem.Name}" />
+          <TextBox Text="{Binding SelectedItem.Email}" />
+          <TextBox Text="{Binding SelectedItem.Phone}" />
           <Button Content="Spara ändringar" />
-          <Button Content="Stäng" Command="{Binding HideSupplierDetailsCommand}" />
+          <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
         </StackPanel>
       </Border>
     </StackPanel>

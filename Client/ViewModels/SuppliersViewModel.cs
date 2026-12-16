@@ -1,38 +1,41 @@
 using System;
 using System.Collections.Generic;
 using Client.DTOs;
+using Client.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Client.ViewModels;
 
-public partial class SuppliersViewModel : ViewModelBase
+public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListDto, SupplierCardDto>
 {
     [ObservableProperty]
-    public partial List<SupplierListDto> Suppliers { get; set; }
+    public partial List<SupplierListDto> Items { get; set; }
 
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
 
     [ObservableProperty]
-    public partial SupplierCardDto? SelectedSupplier { get; set; }
+    public partial SupplierCardDto? SelectedItem { get; set; }
 
     public SuppliersViewModel()
     {
-        Suppliers = 
+        Items = 
         [
-            new SupplierListDto(1, "Company A", "joe@companya.example"),
-            new SupplierListDto(2, "Company B", "doe@companyb.example"),
-            new SupplierListDto(3, "Company C", "steve@companyc.example")
+            new SupplierListDto{ Id = 1, CompanyName = "Company A", Email = "joe@companya.example" },
+            new SupplierListDto{ Id = 2, CompanyName = "Company B", Email = "doe@companyb.example" },
+            new SupplierListDto{ Id = 3, CompanyName = "Company C", Email = "steve@companyc.example"}
         ];
         IsInfoBoxVisible = false;
     }
 
     [RelayCommand]
-    private void ShowSupplierDetails(int id)
+    private void ShowItemDetails(int id)
     {
-        SelectedSupplier = new SupplierCardDto
+        SelectedItem = new SupplierCardDto
         {
+            Id = 4,
+
             CompanyName = "Cool co.",
             AddressLine = "Big street 10",
             PostalCode = "12345",
@@ -47,9 +50,9 @@ public partial class SuppliersViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void HideSupplierDetails()
+    private void HideItemDetails()
     {
         IsInfoBoxVisible = false;
-        SelectedSupplier = null;
+        SelectedItem = null;
     }
 }

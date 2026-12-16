@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.IngredientsView"
+             x:DataType="vm:IngredientsViewModel">
+  
+  <Design.DataContext>
+    <vm:IngredientsViewModel></vm:IngredientsViewModel>
+  </Design.DataContext>
+
+  <Grid>
+    <Grid RowDefinitions="45, 30,*" Margin="10">
+      <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
+        <TextBox PlaceholderText="Skriv produktnamn" />
+        <Button Content="Sök" />
+        <ComboBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <Grid Grid.Row="1" ColumnDefinitions="150, *, 150, 200, 100">
+        <TextBlock Grid.Column="0" Text="Artikelnr." />
+        <TextBlock Grid.Column="1" Text="Produktnamn" />
+        <TextBlock Grid.Column="2" Text="Lagerkvantitet" />
+        <TextBlock Grid.Column="3" Text="Status" />
+      </Grid>
+      <ScrollViewer Grid.Row="2">
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="150, *, 150, 200, 100">
+                <TextBlock Grid.Column="0" Text="{Binding ItemNumber}" />
+                <TextBlock Grid.Column="1" Text="{Binding ProductName}" />
+                <TextBlock Grid.Column="2" Text="{Binding CurrentQuantity}" />
+                <TextBlock Grid.Column="3" Text="{Binding Status}" />
+                <Button Grid.Column="4" Content="Mer info" Command="{Binding $parent[UserControl].DataContext.ShowItemDetailsCommand}" CommandParameter="{Binding Id}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+
+    <StackPanel IsVisible="{Binding IsInfoBoxVisible}"
+      Background="#AD4E4E4E">
+      <Border Padding="20" Margin="200 40" Background="#4E4E4E">
+        <StackPanel>
+          <TextBox Text="{Binding SelectedItem.ItemNumber}" />
+          <Button Content="Spara ändringar" />
+          <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </Grid>
+
+</UserControl>
