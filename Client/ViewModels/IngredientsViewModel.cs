@@ -24,9 +24,13 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     [ObservableProperty] public partial ObservableCollection<IngredientListDto> Items { get; set; }
 
     [ObservableProperty] public partial ObservableCollection<string> Suppliers { get; set; } = [];
+    [ObservableProperty] public partial ObservableCollection<string> SuppliersWithAll { get; set; } = [];
     [ObservableProperty] public partial string SelectedSupplier { get; set; } = "";
 
-    public IngredientsViewModel(IGenericRepository<Ingredient> repo)
+    [ObservableProperty] public partial ObservableCollection<string> Units { get; set; }
+
+
+    public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo)
     {
         _repo = repo;
 
@@ -38,15 +42,33 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             new IngredientListDto{ Id = 3, ItemNumber = "3333", ProductName = "Mjöl", Supplier="Saknas", CurrentQuantity = "4 frp", Status = "Bör beställas" }
         ];
 
+        _ = LoadUnitsAsync(unitRepo);
         _ = LoadItemsAsync();
     }
 
     private void ReloadSuppliersList()
     {
-        Suppliers = [ "Alla leverantörer" ];
-        SelectedSupplier = Suppliers[0];
+        Suppliers = [];
+        SuppliersWithAll = [ "Alla leverantörer" ];
+        SelectedSupplier = SuppliersWithAll[0];
         foreach (var s in Items.Select(c => c.Supplier).Distinct().OrderBy(c => c))
+        {
             Suppliers.Add(s);
+            SuppliersWithAll.Add(s);
+        }
+    }
+
+    private async Task LoadUnitsAsync(IGenericRepository<Unit> unitRepo)
+    {
+        try
+        {
+            var entities = await unitRepo.ListAsync(new UnitSpecification());
+            Units = new ObservableCollection<string>(entities.Select(c => c.Name));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
     }
 
     [RelayCommand]

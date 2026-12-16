@@ -26,7 +26,8 @@ public static class SupplierMapping
             PostalCode = s.Address.PostalCode.Code,
             City = s.Address.PostalCode.City.Name,
             Country = s.Address.PostalCode.City.Country.Name,
-            Name = $"{s.ContactInfo.FirstName} {s.ContactInfo.LastName}",
+            FirstName = s.ContactInfo.FirstName,
+            LastName = s.ContactInfo.LastName,
             Email = s.ContactInfo.Email,
             Phone = s.ContactInfo.Phone
         };

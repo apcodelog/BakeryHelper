@@ -2,6 +2,7 @@ using System;
 using Client.Enums;
 using Client.Factories;
 using Client.ViewModels;
+using Infrastructure.Helpers;
 using Infrastructure.Interfaces;
 using Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +18,7 @@ public static class ServiceCollectionExtensions
 
         collection.AddTransient<IngredientsViewModel>();
         collection.AddTransient<SuppliersViewModel>();
+        collection.AddTransient<AddressHelper>();
 
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 

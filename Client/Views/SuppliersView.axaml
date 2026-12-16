@@ -20,6 +20,7 @@
       <Grid Grid.Row="1" ColumnDefinitions="150, *, 100">
         <TextBlock Text="Företagsnamn" />
         <TextBlock Grid.Column="1" Text="E-post kontaktperson" />
+        <Button Grid.Column="2" Content="+" Command="{Binding ShowItemDetailsForNewCommand}" />
       </Grid>
       <ScrollViewer Grid.Row="2">
         <ItemsControl ItemsSource="{Binding Items}">
@@ -40,17 +41,93 @@
       Background="#AD4E4E4E">
       <Border Padding="20" Margin="200 40" Background="#4E4E4E">
         <StackPanel>
-          <TextBox Text="{Binding SelectedItem.CompanyName}" />
-          <TextBox Text="{Binding SelectedItem.AddressLine}" />
-          <TextBox Text="{Binding SelectedItem.PostalCode}" />
-          <TextBox Text="{Binding SelectedItem.City}" />
-          <TextBox Text="{Binding SelectedItem.Country}" />
-          <TextBlock Text="Kontaktperson" />
-          <TextBox Text="{Binding SelectedItem.Name}" />
-          <TextBox Text="{Binding SelectedItem.Email}" />
-          <TextBox Text="{Binding SelectedItem.Phone}" />
-          <Button Content="Spara ändringar" />
-          <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
+          <TextBlock Margin="0,0,0,3" Text="{Binding InfoBoxTitle}" />
+
+          <TextBox Text="{Binding SelectedItem.CompanyName}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Företagsnamn"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <TextBox Text="{Binding SelectedItem.AddressLine}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Address"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <Grid ColumnDefinitions="*,*">
+            <TextBox Text="{Binding SelectedItem.PostalCode}">
+              <TextBox.InnerLeftContent>
+                <TextBlock Text="Postkod"
+                  VerticalAlignment="Center"
+                  Foreground="#808080"
+                  Margin="10,0,-4,0" />
+              </TextBox.InnerLeftContent>
+            </TextBox>
+            <TextBox Grid.Column="1" Text="{Binding SelectedItem.City}">
+              <TextBox.InnerLeftContent>
+                <TextBlock Text="Stad"
+                  VerticalAlignment="Center"
+                  Foreground="#808080"
+                  Margin="10,0,-4,0" />
+              </TextBox.InnerLeftContent>
+            </TextBox>
+          </Grid>
+          <TextBox Text="{Binding SelectedItem.Country}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Land"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+
+          <TextBlock Margin="0,10,0,3" Text="Kontaktperson" />
+          
+          <Grid ColumnDefinitions="*,*">
+            <TextBox Text="{Binding SelectedItem.FirstName}">
+              <TextBox.InnerLeftContent>
+                <TextBlock Text="Förnamn"
+                  VerticalAlignment="Center"
+                  Foreground="#808080"
+                  Margin="10,0,-4,0" />
+              </TextBox.InnerLeftContent>
+            </TextBox>
+            <TextBox Grid.Column="1" Text="{Binding SelectedItem.LastName}">
+              <TextBox.InnerLeftContent>
+                <TextBlock Text="Efternamn"
+                  VerticalAlignment="Center"
+                  Foreground="#808080"
+                  Margin="10,0,-4,0" />
+              </TextBox.InnerLeftContent>
+            </TextBox>
+          </Grid>
+          <TextBox Text="{Binding SelectedItem.Email}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="E-post"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <TextBox Text="{Binding SelectedItem.Phone}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Telefon"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <StackPanel Orientation="Horizontal" Margin="0 10 0 0" Spacing="10">
+            <Button IsVisible="{Binding !IsInfoBoxForNewSupplier}" Content="Spara ändringar" />
+            <Button IsVisible="{Binding !IsInfoBoxForNewSupplier}" Content="Ta bort leverantör" />
+            <Button IsVisible="{Binding IsInfoBoxForNewSupplier}" Command="{Binding AddSupplierCommand}" Content="Spara ny leverantör" />
+            <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
+          </StackPanel>
         </StackPanel>
       </Border>
     </StackPanel>
