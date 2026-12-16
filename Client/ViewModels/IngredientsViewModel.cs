@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Transactions;
 using Client.DTOs;
 using Client.Interfaces;
@@ -13,9 +15,9 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
 {
     [ObservableProperty] public partial bool IsInfoBoxVisible { get; set; }
     [ObservableProperty] public partial IngredientCardDto? SelectedItem { get; set; }
-    [ObservableProperty] public partial List<IngredientListDto> Items { get; set; }
+    [ObservableProperty] public partial ObservableCollection<IngredientListDto> Items { get; set; }
 
-    [ObservableProperty] public partial List<string> Suppliers { get; set; }
+    [ObservableProperty] public partial ObservableCollection<string> Suppliers { get; set; }
     [ObservableProperty] public partial string SelectedSupplier { get; set; }
 
     public IngredientsViewModel()
@@ -29,12 +31,13 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
         ];
 
         Suppliers = [ "Alla leverantörer" ];
-        Suppliers.AddRange(Items.Select(c => c.Supplier).Distinct());
         SelectedSupplier = Suppliers[0];
+        foreach (var s in Items.Select(c => c.Supplier).Distinct())
+            Suppliers.Add(s);
     }
 
     [RelayCommand]
-    private void ShowItemDetails(int id)
+    private async Task ShowItemDetailsAsync(int id)
     {
         SelectedItem = new IngredientCardDto
         {

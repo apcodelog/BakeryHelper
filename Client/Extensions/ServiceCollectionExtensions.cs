@@ -2,9 +2,11 @@ using System;
 using Client.Enums;
 using Client.Factories;
 using Client.ViewModels;
+using Infrastructure.Interfaces;
+using Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Client.Helpers;
+namespace Client.Extensions;
 
 public static class ServiceCollectionExtensions
 {
@@ -15,6 +17,8 @@ public static class ServiceCollectionExtensions
 
         collection.AddTransient<IngredientsViewModel>();
         collection.AddTransient<SuppliersViewModel>();
+
+        collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
         collection.AddSingleton<Func<PageViewEnum, ViewModelBase>>(c => name => name switch
         {

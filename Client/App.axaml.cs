@@ -3,7 +3,7 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Client.Helpers;
+using Client.Extensions;
 using Client.ViewModels;
 using Client.Views;
 using Infrastructure.Data;
@@ -31,20 +31,17 @@ public partial class App : Application
         builder.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
         collection.AddDbContext<BakeryDbContext>(options =>
         {
-            options.UseNpgsql(builder.Configuration.GetConnectionString("pgsql-debug"));
+            options.UseNpgsql(builder.Configuration.GetConnectionString("pgsql"));
             options.LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Information);
         });
 
         var serviceProvider = collection.BuildServiceProvider();
 
-        var vm = serviceProvider.GetRequiredService<MainViewModel>();
-
-        var context = serviceProvider.GetRequiredService<BakeryDbContext>();
-
         if (!EF.IsDesignTime)
         {
             try
             {
+                var context = serviceProvider.GetRequiredService<BakeryDbContext>();
                 context.Database.Migrate();
                 SeedData.AddData(context);
             }
@@ -59,7 +56,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
-                DataContext = vm,
+                DataContext = serviceProvider.GetRequiredService<MainViewModel>(),
             };
         }
 

@@ -1,16 +1,25 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 using Client.DTOs;
+using Client.Extensions;
 using Client.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Core.Entities;
+using Infrastructure.Interfaces;
+using Infrastructure.Specifications;
 
 namespace Client.ViewModels;
 
 public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListDto, SupplierCardDto>
 {
+    private IGenericRepository<Supplier> _repo;
+
     [ObservableProperty]
-    public partial List<SupplierListDto> Items { get; set; }
+    public partial ObservableCollection<SupplierListDto> Items { get; set; }
 
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
@@ -18,7 +27,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     [ObservableProperty]
     public partial SupplierCardDto? SelectedItem { get; set; }
 
-    public SuppliersViewModel()
+    public SuppliersViewModel(IGenericRepository<Supplier> repo)
     {
         Items = 
         [
@@ -27,25 +36,37 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
             new SupplierListDto{ Id = 3, CompanyName = "Company C", Email = "steve@companyc.example"}
         ];
         IsInfoBoxVisible = false;
+
+        _repo = repo;
+        _ = LoadSuppliersAsync();
     }
 
     [RelayCommand]
-    private void ShowItemDetails(int id)
+    private async Task LoadSuppliersAsync()
     {
-        SelectedItem = new SupplierCardDto
+        try
         {
-            Id = 4,
+            var entities = await _repo.ListAsync(new SupplierSpecification());
+            Items = new ObservableCollection<SupplierListDto>(entities.Select(c => c.MapToList()));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
 
-            CompanyName = "Cool co.",
-            AddressLine = "Big street 10",
-            PostalCode = "12345",
-            City = "Smalltown",
-            Country = "Sweden",
-
-            Name = "Joe Doe",
-            Email = "joe.doe@example.test",
-            Phone = "+46 00 00 00"
-        };
+    [RelayCommand]
+    private async Task ShowItemDetailsAsync(int id)
+    {
+        try
+        {
+            var entity = await _repo.FindByIdAsync(id);
+            SelectedItem = entity.MapToCard();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
         IsInfoBoxVisible = true;
     }
 

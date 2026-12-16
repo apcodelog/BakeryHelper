@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using Client.DTOs;
 using CommunityToolkit.Mvvm.Input;
 
@@ -10,7 +12,7 @@ public interface IListView<TList, TCard>
 {
     bool IsInfoBoxVisible { get; set; }
     TCard? SelectedItem { get; set; }
-    List<TList> Items { get; set; }
-    IRelayCommand<int> ShowItemDetailsCommand { get; }
+    ObservableCollection<TList> Items { get; set; }
+    IAsyncRelayCommand<int> ShowItemDetailsCommand { get; }
     IRelayCommand HideItemDetailsCommand { get; }
 }
