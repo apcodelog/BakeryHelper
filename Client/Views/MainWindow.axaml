@@ -20,8 +20,8 @@
             <Border Background="#1D1D1D" Padding="10">
                 <StackPanel Spacing="10">
                     <TextBlock Text="Bakery Helper" />
-                    <Button Content="Ingredienser" />
-                    <Button Content="Leverantörer" />
+                    <Button Content="Ingredienser" Command="{Binding GoToIngredientsCommand}" />
+                    <Button Content="Leverantörer" Command="{Binding GoToSuppliersCommand}" />
                 </StackPanel>
             </Border>
             <UserControl Grid.Column="1" Content="{Binding CurrentView}" />

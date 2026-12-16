@@ -37,7 +37,7 @@ public partial class App : Application
 
         var serviceProvider = collection.BuildServiceProvider();
 
-        // var vm...
+        var vm = serviceProvider.GetRequiredService<MainViewModel>();
 
         var context = serviceProvider.GetRequiredService<BakeryDbContext>();
 
@@ -59,7 +59,7 @@ public partial class App : Application
         {
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainViewModel(),
+                DataContext = vm,
             };
         }
 
