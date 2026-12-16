@@ -16,7 +16,7 @@ public class CityConfiguration : IEntityTypeConfiguration<City>
             .HasMaxLength(60).IsUnicode(false).IsRequired();
         builder.Property(c => c.CountryId).HasColumnName("country_id");
         
-        builder.HasIndex(c => c.Name).IsUnique();
+        builder.HasIndex(c => new { c.Name, c.CountryId }).IsUnique();
 
         builder
             .HasOne(c => c.Country)

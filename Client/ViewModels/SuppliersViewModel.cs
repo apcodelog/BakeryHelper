@@ -18,7 +18,7 @@ namespace Client.ViewModels;
 public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListDto, SupplierCardDto>
 {
     private IGenericRepository<Supplier> _repo;
-    private IGenericRepository<Address> _repoAddress;
+    private IGenericRepository<ContactInfo> _repoContact;
     private AddressHelper _addressHelper;
 
     [ObservableProperty]
@@ -46,11 +46,11 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
         ShowItemDetailsForNew();
     }
 
-    public SuppliersViewModel(IGenericRepository<Supplier> repo, IGenericRepository<Address> repoAddress, AddressHelper addressHelper)
+    public SuppliersViewModel(IGenericRepository<Supplier> repo, IGenericRepository<ContactInfo> repoContact, AddressHelper addressHelper)
     {
         Items = [];
         _repo = repo;
-        _repoAddress = repoAddress;
+        _repoContact = repoContact;
         _addressHelper = addressHelper;
         _ = LoadItemsAsync();
     }
@@ -97,19 +97,39 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
             if (SelectedItem == null)
                 throw new Exception("Should not be null");
 
+            var contactInfo = (await _repoContact.ListAsync(new ContactInfoSpecification())).FirstOrDefault(c => c.Email == SelectedItem.Email) ?? new ContactInfo()
+            {
+                FirstName = SelectedItem.FirstName,
+                LastName = SelectedItem.LastName,
+                Email = SelectedItem.Email,
+                Phone = SelectedItem.Phone
+            };
+
             _repo.Add(new Supplier()
             {
                 Name = SelectedItem.CompanyName,
                 Address = await _addressHelper.GetAddress(SelectedItem.AddressLine, SelectedItem.PostalCode, SelectedItem.City, SelectedItem.Country),
-                // TODO check if contact with email already exists
-                ContactInfo = new ContactInfo()
-                {
-                    FirstName = SelectedItem.FirstName,
-                    LastName = SelectedItem.LastName,
-                    Email = SelectedItem.Email,
-                    Phone = SelectedItem.Phone
-                }
+                ContactInfo = contactInfo
             });
+            
+            await _repo.SaveAllAsync();
+            await LoadItemsAsync();
+            IsInfoBoxVisible = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    [RelayCommand]
+    private async Task RemoveSupplier()
+    {
+        try
+        {
+            var entity = await _repo.FindByIdAsync(SelectedItem!.Id);
+            _repo.Delete(entity!);
+            // WISH clean up unused address and contact
             await _repo.SaveAllAsync();
             await LoadItemsAsync();
             IsInfoBoxVisible = false;

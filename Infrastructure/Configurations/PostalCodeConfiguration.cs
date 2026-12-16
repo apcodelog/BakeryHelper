@@ -16,7 +16,7 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
             .HasMaxLength(10).IsUnicode(false).IsRequired();
         builder.Property(c => c.CityId).HasColumnName("city_id");
         
-        builder.HasIndex(c => c.Code).IsUnique();
+        builder.HasIndex(c => new { c.Code, c.CityId }).IsUnique();
 
         builder
             .HasOne(p => p.City)
