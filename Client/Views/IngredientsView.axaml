@@ -14,29 +14,30 @@
   <Grid>
     <Grid RowDefinitions="45, 30,*" Margin="10">
       <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
-        <TextBlock Text="Visa produkter från" />
-        <ComboBox ItemsSource="{Binding SuppliersWithAll}" SelectedItem="{Binding SelectedSupplier}">
+        <TextBlock VerticalAlignment="Center" Text="Visa produkter från" />
+        <ComboBox Width="200" ItemsSource="{Binding SuppliersWithAll}" SelectedItem="{Binding SelectedSupplier}">
           <ComboBox.ItemTemplate>
             <DataTemplate>
               <TextBlock Text="{Binding}" />
             </DataTemplate>
           </ComboBox.ItemTemplate>
         </ComboBox>
-        <TextBox PlaceholderText="Skriv produktnamn" />
+        <TextBox Width="200" PlaceholderText="Skriv produktnamn" />
         <Button Content="Sök" />
       </StackPanel>
-      <Grid Grid.Row="1" ColumnDefinitions="120, *, 200, 150, 200, 100">
+      <Grid Grid.Row="1" ColumnDefinitions="100, *, 150, 120, 120, 100">
         <TextBlock Grid.Column="0" Text="Artikelnr." />
         <TextBlock Grid.Column="1" Text="Produktnamn" />
         <TextBlock Grid.Column="2" Text="Leverantör" />
-        <TextBlock Grid.Column="3" Text="Lagerkvantitet" />
+        <TextBlock Grid.Column="3" Text="Lagersaldo" />
         <TextBlock Grid.Column="4" Text="Status" />
+        <Button Grid.Column="5" Content="+" Command="{Binding ShowItemDetailsForNewCommand}" />
       </Grid>
       <ScrollViewer Grid.Row="2">
         <ItemsControl ItemsSource="{Binding Items}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Grid ColumnDefinitions="120, *, 200, 150, 200, 100">
+              <Grid ColumnDefinitions="100, *, 150, 120, 120, 100">
                 <TextBlock Grid.Column="0" Text="{Binding ItemNumber}" />
                 <TextBlock Grid.Column="1" Text="{Binding ProductName}" />
                 <TextBlock Grid.Column="2" Text="{Binding Supplier}" />
@@ -53,50 +54,104 @@
     <StackPanel IsVisible="{Binding IsInfoBoxVisible}"
       Background="#AD4E4E4E">
       <Border Padding="20" Margin="200 40" Background="#4E4E4E">
-        <Grid ColumnDefinitions="120, 300, 150"
-              RowDefinitions="*,*,*,*,*,*,*,*"
-              ColumnSpacing="10">
-          <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Artikelnr." />
-          <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SelectedItem.ItemNumber}" />
+        <StackPanel Width="300">
+          <TextBlock Margin="0,0,0,3" Text="{Binding InfoBoxTitle}" />
+          <TextBox Text="{Binding SelectedItem.ItemNumber}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Artikelnr."
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <TextBox Grid.Column="1" Text="{Binding SelectedItem.ProductName}">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Namn"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+          </TextBox>
+          <TextBox Text="{Binding SelectedItem.Price}" TextAlignment="End">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Pris"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+            <TextBox.InnerRightContent>
+              <TextBlock Text="{Binding SelectedItem.QuantityUnit, StringFormat='SEK per {0}'}"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="0,0,10,0"/>
+            </TextBox.InnerRightContent>
+          </TextBox>
+          <TextBox Text="{Binding SelectedItem.CurrentQuantity}" TextAlignment="End">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Lagersaldo"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+            <TextBox.InnerRightContent>
+              <TextBlock Text="{Binding SelectedItem.QuantityUnit}"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="0,0,10,0"/>
+            </TextBox.InnerRightContent>
+          </TextBox>
+          <TextBox Text="{Binding SelectedItem.OrderTriggerQuantity}" TextAlignment="End">
+            <TextBox.InnerLeftContent>
+              <TextBlock Text="Beställ vid"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="10,0,-4,0" />
+            </TextBox.InnerLeftContent>
+            <TextBox.InnerRightContent>
+              <TextBlock Text="{Binding SelectedItem.QuantityUnit, StringFormat='{}{0} eller mindre i lager'}"
+                VerticalAlignment="Center"
+                Foreground="#808080"
+                Margin="0,0,10,0"/>
+            </TextBox.InnerRightContent>
+          </TextBox>
 
-          <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="Produktnamn" />
-          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding SelectedItem.ProductName}" />
+          <ComboBox ItemsSource="{Binding Units}"
+            SelectedItem="{Binding SelectedItem.QuantityUnit}"
+            Width="300">
+            <ComboBox.SelectionBoxItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="Lagerenhet"
+                                  Foreground="#808080"
+                                  VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding}"
+                                  VerticalAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.SelectionBoxItemTemplate>
+          </ComboBox>
 
-          <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Pris" />
-          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding SelectedItem.Price}" />
-          <TextBlock Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Text="{Binding SelectedItem.QuantityUnit, StringFormat='SEK per {0}'}" />
-
-          <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="Lagerkvantitet" />
-          <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding SelectedItem.CurrentQuantity}" />
-          <TextBlock Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" Text="{Binding SelectedItem.QuantityUnit}" />
-          
-          <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Beställ vid" />
-          <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding SelectedItem.OrderTriggerQuantity}" />
-          <TextBlock Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" Text="{Binding SelectedItem.QuantityUnit, StringFormat='{}{0} eller mindre i lager'}" />
-          
-          <TextBlock Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Text="Lagerenhet" />
-          <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedItem.QuantityUnit}">
-            <ComboBox.ItemTemplate>
-              <DataTemplate>
-                <TextBlock Text="{Binding}" />
-              </DataTemplate>
-            </ComboBox.ItemTemplate>
+          <ComboBox ItemsSource="{Binding Suppliers}"
+            SelectedItem="{Binding SelectedItem.Supplier}"
+            Width="300">
+            <ComboBox.SelectionBoxItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="Leverantör"
+                                  Foreground="#808080"
+                                  VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding}"
+                                  VerticalAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.SelectionBoxItemTemplate>
           </ComboBox>
           
-          <TextBlock Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Text="Leverantör" />
-          <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedItem.Supplier}">
-            <ComboBox.ItemTemplate>
-              <DataTemplate>
-                <TextBlock Text="{Binding}" />
-              </DataTemplate>
-            </ComboBox.ItemTemplate>
-          </ComboBox>
-          
-          <StackPanel Grid.Row="7" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0 10 0 0">
+          <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
             <Button Content="Spara ändringar" />
             <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
           </StackPanel>
-        </Grid>
+        </StackPanel>
       </Border>
     </StackPanel>
   </Grid>

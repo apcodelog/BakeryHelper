@@ -29,8 +29,8 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     
     [ObservableProperty] 
     [NotifyPropertyChangedFor(nameof(InfoBoxTitle))]
-    public partial bool IsInfoBoxForNewSupplier { get; set; } = true;
-    public string InfoBoxTitle => IsInfoBoxForNewSupplier ? "Ny leverantör" : "Företagsinformation";
+    public partial bool IsInfoBoxForNewItem { get; set; } = true;
+    public string InfoBoxTitle => IsInfoBoxForNewItem ? "Ny leverantör" : "Företagsinformation";
     
     [ObservableProperty]
     public partial SupplierCardDto? SelectedItem { get; set; }
@@ -85,7 +85,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
             Email = "petter@example.test",
             Phone = "+47 700 10 10"
         };
-        IsInfoBoxForNewSupplier = true;
+        IsInfoBoxForNewItem = true;
         IsInfoBoxVisible = true;
     }
 
@@ -147,7 +147,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
         {
             var entity = await _repo.FindByIdAsync(id);
             SelectedItem = entity.MapToCard();
-            IsInfoBoxForNewSupplier = false;
+            IsInfoBoxForNewItem = false;
             IsInfoBoxVisible = true;
         }
         catch (Exception ex)

@@ -123,9 +123,9 @@
             </TextBox.InnerLeftContent>
           </TextBox>
           <StackPanel Orientation="Horizontal" Margin="0 10 0 0" Spacing="10">
-            <Button IsVisible="{Binding !IsInfoBoxForNewSupplier}" Content="Spara ändringar" />
-            <Button IsVisible="{Binding !IsInfoBoxForNewSupplier}" Command="{Binding RemoveSupplierCommand}" Content="Ta bort leverantör" />
-            <Button IsVisible="{Binding IsInfoBoxForNewSupplier}" Command="{Binding AddSupplierCommand}" Content="Spara ny leverantör" />
+            <Button IsVisible="{Binding !IsInfoBoxForNewItem}" Content="Spara ändringar" />
+            <Button IsVisible="{Binding !IsInfoBoxForNewItem}" Command="{Binding RemoveSupplierCommand}" Content="Ta bort leverantör" />
+            <Button IsVisible="{Binding IsInfoBoxForNewItem}" Command="{Binding AddSupplierCommand}" Content="Spara ny leverantör" />
             <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
           </StackPanel>
         </StackPanel>

@@ -19,21 +19,34 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
 {
     private IGenericRepository<Ingredient> _repo;
 
-    [ObservableProperty] public partial bool IsInfoBoxVisible { get; set; }
-    [ObservableProperty] public partial IngredientCardDto? SelectedItem { get; set; }
-    [ObservableProperty] public partial ObservableCollection<IngredientListDto> Items { get; set; }
+    [ObservableProperty]
+    public partial bool IsInfoBoxVisible { get; set; }
+    
+    [ObservableProperty] 
+    [NotifyPropertyChangedFor(nameof(InfoBoxTitle))]
+    public partial bool IsInfoBoxForNewItem { get; set; } = true;
+    public string InfoBoxTitle => IsInfoBoxForNewItem ? "Ny produkt" : "Produktinformation";
 
-    [ObservableProperty] public partial ObservableCollection<string> Suppliers { get; set; } = [];
-    [ObservableProperty] public partial ObservableCollection<string> SuppliersWithAll { get; set; } = [];
-    [ObservableProperty] public partial string SelectedSupplier { get; set; } = "";
+    [ObservableProperty]
+    public partial IngredientCardDto? SelectedItem { get; set; }
 
-    [ObservableProperty] public partial ObservableCollection<string> Units { get; set; }
+    [ObservableProperty]
+    public partial ObservableCollection<IngredientListDto> Items { get; set; }
 
+    [ObservableProperty]
+    public partial ObservableCollection<string> Suppliers { get; set; } = [];
 
-    public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo)
+    [ObservableProperty]
+    public partial ObservableCollection<string> SuppliersWithAll { get; set; } = [];
+
+    [ObservableProperty]
+    public partial string SelectedSupplier { get; set; } = "";
+
+    [ObservableProperty]
+    public partial ObservableCollection<string> Units { get; set; }
+
+    public IngredientsViewModel()
     {
-        _repo = repo;
-
         Items =
         [
             new IngredientListDto{ Id = 1, ItemNumber = "1111", ProductName = "Mjök", Supplier="Fjellmat AS", CurrentQuantity = "10 frp", Status = "I lager" },
@@ -42,19 +55,30 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             new IngredientListDto{ Id = 3, ItemNumber = "3333", ProductName = "Mjöl", Supplier="Saknas", CurrentQuantity = "4 frp", Status = "Bör beställas" }
         ];
 
+        ShowItemDetailsForNew();
+    }
+
+    public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
+    {
+        _repo = repo;
+        _ = LoadSuppliersAsync(supplierRepo);
         _ = LoadUnitsAsync(unitRepo);
         _ = LoadItemsAsync();
     }
 
-    private void ReloadSuppliersList()
+    private async Task LoadSuppliersAsync(IGenericRepository<Supplier> supplierRepo)
     {
-        Suppliers = [];
-        SuppliersWithAll = [ "Alla leverantörer" ];
-        SelectedSupplier = SuppliersWithAll[0];
-        foreach (var s in Items.Select(c => c.Supplier).Distinct().OrderBy(c => c))
+        try
         {
-            Suppliers.Add(s);
-            SuppliersWithAll.Add(s);
+            var entities = await supplierRepo.ListAsync(new SupplierSpecification());
+            var l = new List<string>(entities.Select(c => c.Name).OrderBy(c => c));
+            Suppliers = new ObservableCollection<string>(l);
+            l.Insert(0, "Alla leverantörer");
+            SuppliersWithAll = new ObservableCollection<string>(l);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -78,13 +102,29 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
         {
             var entities = await _repo.ListAsync(new IngredientSpecification());
             Items = new ObservableCollection<IngredientListDto>(entities.Select(c => c.MapToList()));
-
-            ReloadSuppliersList();
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
         }
+    }
+
+    [RelayCommand]
+    private void ShowItemDetailsForNew()
+    {
+        SelectedItem = new IngredientCardDto
+        {
+            Id = 100,
+            ItemNumber = "1234567",
+            ProductName = "Tasty Thing",
+            Price = "100",
+            CurrentQuantity = "10",
+            OrderTriggerQuantity = "20",
+            QuantityUnit = "frp",
+            Supplier = "Tasty Co."
+        };
+        IsInfoBoxForNewItem = true;
+        IsInfoBoxVisible = true;
     }
 
     [RelayCommand]
