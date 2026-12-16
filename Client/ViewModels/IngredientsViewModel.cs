@@ -5,23 +5,31 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Transactions;
 using Client.DTOs;
+using Client.Extensions;
 using Client.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Core.Entities;
+using Infrastructure.Interfaces;
+using Infrastructure.Specifications;
 
 namespace Client.ViewModels;
 
 public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientListDto, IngredientCardDto>
 {
+    private IGenericRepository<Ingredient> _repo;
+
     [ObservableProperty] public partial bool IsInfoBoxVisible { get; set; }
     [ObservableProperty] public partial IngredientCardDto? SelectedItem { get; set; }
     [ObservableProperty] public partial ObservableCollection<IngredientListDto> Items { get; set; }
 
-    [ObservableProperty] public partial ObservableCollection<string> Suppliers { get; set; }
-    [ObservableProperty] public partial string SelectedSupplier { get; set; }
+    [ObservableProperty] public partial ObservableCollection<string> Suppliers { get; set; } = [];
+    [ObservableProperty] public partial string SelectedSupplier { get; set; } = "";
 
-    public IngredientsViewModel()
+    public IngredientsViewModel(IGenericRepository<Ingredient> repo)
     {
+        _repo = repo;
+
         Items =
         [
             new IngredientListDto{ Id = 1, ItemNumber = "1111", ProductName = "Mjök", Supplier="Fjellmat AS", CurrentQuantity = "10 frp", Status = "I lager" },
@@ -30,20 +38,45 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             new IngredientListDto{ Id = 3, ItemNumber = "3333", ProductName = "Mjöl", Supplier="Saknas", CurrentQuantity = "4 frp", Status = "Bör beställas" }
         ];
 
+        _ = LoadItemsAsync();
+    }
+
+    private void ReloadSuppliersList()
+    {
         Suppliers = [ "Alla leverantörer" ];
         SelectedSupplier = Suppliers[0];
-        foreach (var s in Items.Select(c => c.Supplier).Distinct())
+        foreach (var s in Items.Select(c => c.Supplier).Distinct().OrderBy(c => c))
             Suppliers.Add(s);
+    }
+
+    [RelayCommand]
+    private async Task LoadItemsAsync()
+    {
+        try
+        {
+            var entities = await _repo.ListAsync(new IngredientSpecification());
+            Items = new ObservableCollection<IngredientListDto>(entities.Select(c => c.MapToList()));
+
+            ReloadSuppliersList();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
     }
 
     [RelayCommand]
     private async Task ShowItemDetailsAsync(int id)
     {
-        SelectedItem = new IngredientCardDto
+        try
         {
-            Id = 4,
-            ItemNumber = "4444"
-        };
+            var entity = await _repo.FindByIdAsync(id);
+            SelectedItem = entity.MapToCard();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
         IsInfoBoxVisible = true;
     }
     [RelayCommand]

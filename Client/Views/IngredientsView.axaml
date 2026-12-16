@@ -24,22 +24,24 @@
           </ComboBox.ItemTemplate>
         </ComboBox>
       </StackPanel>
-      <Grid Grid.Row="1" ColumnDefinitions="150, *, 150, 200, 100">
+      <Grid Grid.Row="1" ColumnDefinitions="120, *, 200, 150, 200, 100">
         <TextBlock Grid.Column="0" Text="Artikelnr." />
         <TextBlock Grid.Column="1" Text="Produktnamn" />
-        <TextBlock Grid.Column="2" Text="Lagerkvantitet" />
-        <TextBlock Grid.Column="3" Text="Status" />
+        <TextBlock Grid.Column="2" Text="Leverantör" />
+        <TextBlock Grid.Column="3" Text="Lagerkvantitet" />
+        <TextBlock Grid.Column="4" Text="Status" />
       </Grid>
       <ScrollViewer Grid.Row="2">
         <ItemsControl ItemsSource="{Binding Items}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>
-              <Grid ColumnDefinitions="150, *, 150, 200, 100">
+              <Grid ColumnDefinitions="120, *, 200, 150, 200, 100">
                 <TextBlock Grid.Column="0" Text="{Binding ItemNumber}" />
                 <TextBlock Grid.Column="1" Text="{Binding ProductName}" />
-                <TextBlock Grid.Column="2" Text="{Binding CurrentQuantity}" />
-                <TextBlock Grid.Column="3" Text="{Binding Status}" />
-                <Button Grid.Column="4" Content="Mer info" Command="{Binding $parent[UserControl].DataContext.ShowItemDetailsCommand}" CommandParameter="{Binding Id}" />
+                <TextBlock Grid.Column="2" Text="{Binding Supplier}" />
+                <TextBlock Grid.Column="3" Text="{Binding CurrentQuantity}" />
+                <TextBlock Grid.Column="4" Text="{Binding Status}" />
+                <Button Grid.Column="5" Content="Mer info" Command="{Binding $parent[UserControl].DataContext.ShowItemDetailsCommand}" CommandParameter="{Binding Id}" />
               </Grid>
             </DataTemplate>
           </ItemsControl.ItemTemplate>
@@ -50,11 +52,38 @@
     <StackPanel IsVisible="{Binding IsInfoBoxVisible}"
       Background="#AD4E4E4E">
       <Border Padding="20" Margin="200 40" Background="#4E4E4E">
-        <StackPanel>
-          <TextBox Text="{Binding SelectedItem.ItemNumber}" />
-          <Button Content="Spara ändringar" />
-          <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
-        </StackPanel>
+        <Grid ColumnDefinitions="150, 150, 150"
+              RowDefinitions="*,*,*,*,*,*,*,*">
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Artikelnr." />
+          <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SelectedItem.ItemNumber}" />
+
+          <TextBlock Grid.Row="1" Grid.Column="0" Text="Produktnamn" />
+          <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding SelectedItem.ProductName}" />
+
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="Produktnamn" />
+          <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding SelectedItem.Price}" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Text="SEK" />
+
+          <TextBlock Grid.Row="3" Grid.Column="0" Text="Lagerkvantitet" />
+          <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding SelectedItem.CurrentQuantity}" />
+          <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding SelectedItem.QuantityUnit}" />
+
+          
+          <TextBlock Grid.Row="4" Grid.Column="0" Text="Beställ vid" />
+          <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding SelectedItem.OrderTriggerQuantity}" />
+          <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding SelectedItem.QuantityUnit}" />
+          
+          <TextBlock Grid.Row="5" Grid.Column="0" Text="Lagerenhet" />
+          <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding SelectedItem.QuantityUnit}" />
+          
+          <TextBlock Grid.Row="6" Grid.Column="0" Text="Leverantör" />
+          <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding SelectedItem.Supplier}" />
+          
+          <StackPanel Grid.Row="7" Grid.ColumnSpan="3" Orientation="Horizontal">
+            <Button Content="Spara ändringar" />
+            <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
+          </StackPanel>
+        </Grid>
       </Border>
     </StackPanel>
   </Grid>

@@ -38,11 +38,11 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
         IsInfoBoxVisible = false;
 
         _repo = repo;
-        _ = LoadSuppliersAsync();
+        _ = LoadItemssAsync();
     }
 
     [RelayCommand]
-    private async Task LoadSuppliersAsync()
+    private async Task LoadItemssAsync()
     {
         try
         {

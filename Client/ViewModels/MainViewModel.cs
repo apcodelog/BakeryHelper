@@ -9,12 +9,12 @@ public partial class MainViewModel : ViewModelBase
 {
     private readonly PageViewFactory _pageViewFactory;
     [ObservableProperty]
-    public partial ViewModelBase CurrentView { get; set; } = new IngredientsViewModel(); // Just placeholder actaual start view set in constructor
+    public partial ViewModelBase CurrentView { get; set; } = null!;
 
     public MainViewModel(PageViewFactory pageViewFactory)
     {
         _pageViewFactory = pageViewFactory;
-        GoToSuppliers();
+        GoToIngredients();
     }
 
     [RelayCommand]
