@@ -14,7 +14,7 @@ public partial class MainViewModel : ViewModelBase
     public MainViewModel(PageViewFactory pageViewFactory)
     {
         _pageViewFactory = pageViewFactory;
-        GoToSuppliers();
+        GoToIngredients();
     }
 
     [RelayCommand]

@@ -14,7 +14,7 @@ public static class IngredientMapping
             ItemNumber = i.ItemNumber,
             ProductName = i.Name,
             Supplier = i.Supplier?.Name ?? "Saknas",
-            CurrentQuantity = $"{i.CurrentQuantity} {i.Unit.Name}",
+            CurrentQuantity = $"{i.CurrentQuantity:0.###} {i.Unit.Name}",
             Status = i.CurrentQuantity <= i.OrderTriggerQuantity ? "Bör beställas" : "I lager"
         };
     }
@@ -27,8 +27,8 @@ public static class IngredientMapping
             ItemNumber = i.ItemNumber,
             ProductName = i.Name,
             Price = i.Price.ToString(),
-            CurrentQuantity = i.CurrentQuantity.ToString(),
-            OrderTriggerQuantity = i.OrderTriggerQuantity.ToString(),
+            CurrentQuantity = i.CurrentQuantity.ToString("0.###"),
+            OrderTriggerQuantity = i.OrderTriggerQuantity.ToString("0.###"),
             QuantityUnit = i.Unit,
             Supplier = i.Supplier
         };

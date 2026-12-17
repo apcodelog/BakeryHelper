@@ -41,7 +41,8 @@
       Background="#AD4E4E4E">
       <Border Padding="20" Margin="200 40" Background="#4E4E4E">
         <StackPanel>
-          <TextBlock Margin="0,0,0,3" Text="{Binding InfoBoxTitle}" />
+          <TextBlock Margin="0,0,0,3" Text="Ny leveratör" IsVisible="{Binding IsInfoBoxForNewItem}" />
+          <TextBlock Margin="0,0,0,3" Text="Leveratörsinformation" IsVisible="{Binding !IsInfoBoxForNewItem}" />
 
           <TextBox Text="{Binding SelectedItem.CompanyName}">
             <TextBox.InnerLeftContent>
@@ -123,9 +124,9 @@
             </TextBox.InnerLeftContent>
           </TextBox>
           <StackPanel Orientation="Horizontal" Margin="0 10 0 0" Spacing="10">
-            <Button IsVisible="{Binding !IsInfoBoxForNewItem}" Content="Spara ändringar" />
-            <Button IsVisible="{Binding !IsInfoBoxForNewItem}" Command="{Binding RemoveSupplierCommand}" Content="Ta bort leverantör" />
-            <Button IsVisible="{Binding IsInfoBoxForNewItem}" Command="{Binding AddSupplierCommand}" Content="Spara ny leverantör" />
+            <Button IsVisible="{Binding IsInfoBoxForNewItem}" Command="{Binding SaveItemCommand}" Content="Spara ny leverantör" />
+            <Button IsVisible="{Binding !IsInfoBoxForNewItem}" Command="{Binding SaveItemCommand}" Content="Spara ändringar" />
+            <Button IsVisible="{Binding !IsInfoBoxForNewItem}" Command="{Binding RemoveItemCommand}" Content="Ta bort leverantör" />
             <Button Content="Stäng" Command="{Binding HideItemDetailsCommand}" />
           </StackPanel>
         </StackPanel>

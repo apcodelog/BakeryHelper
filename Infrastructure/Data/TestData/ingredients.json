@@ -3,7 +3,7 @@
     "itemNumber": "73849201",
     "name": "Standardmjölk 3%, 10 L Bag-in-Box",
     "price": 135.00,
-    "currentQuantity": 8.0,
+    "currentQuantity": 2.0,
     "orderTriggerQuantity": 3.0,
     "supplierId": 2,
     "unitId": 3
@@ -39,7 +39,7 @@
     "itemNumber": "73517392",
     "name": "Ägg Frigående inomhus M/L, 180-pack (6 flak)",
     "price": 465.00,
-    "currentQuantity": 4.0,
+    "currentQuantity": 1.0,
     "orderTriggerQuantity": 2.0,
     "supplierId": 1,
     "unitId": 3

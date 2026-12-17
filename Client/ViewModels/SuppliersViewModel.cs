@@ -27,10 +27,8 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
     
-    [ObservableProperty] 
-    [NotifyPropertyChangedFor(nameof(InfoBoxTitle))]
+    [ObservableProperty]
     public partial bool IsInfoBoxForNewItem { get; set; } = true;
-    public string InfoBoxTitle => IsInfoBoxForNewItem ? "Ny leverantör" : "Företagsinformation";
     
     [ObservableProperty]
     public partial SupplierCardDto? SelectedItem { get; set; }
@@ -70,6 +68,68 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     }
 
     [RelayCommand]
+    private async Task SaveItem()
+    {
+        try
+        {
+            if (SelectedItem == null)
+                throw new Exception("Should not be null");
+
+            var contactInfo = (await _repoContact.ListAsync(new ContactInfoSpecification())).FirstOrDefault(c => c.Email == SelectedItem.Email) ?? new ContactInfo()
+            {
+                FirstName = SelectedItem.FirstName,
+                LastName = SelectedItem.LastName,
+                Email = SelectedItem.Email,
+                Phone = SelectedItem.Phone
+            };
+            var address = await _addressHelper.GetAddress(SelectedItem.AddressLine, SelectedItem.PostalCode, SelectedItem.City, SelectedItem.Country);
+            if (IsInfoBoxForNewItem)
+            {
+                _repo.Add(new Supplier()
+                {
+                    Name = SelectedItem.CompanyName,
+                    Address = address,
+                    ContactInfo = contactInfo
+                });
+            }
+            else
+            {
+                var entity = await _repo.FindByIdAsync(SelectedItem.Id) ?? throw new Exception("Item not found.");
+                entity.Name = SelectedItem.CompanyName;
+                entity.Address = address;
+                entity.ContactInfo = contactInfo;
+                _repo.Update(entity);
+            }
+
+            await _repo.SaveAllAsync();
+            await LoadItemsAsync();
+            IsInfoBoxVisible = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    [RelayCommand]
+    private async Task RemoveItem()
+    {
+        try
+        {
+            var entity = await _repo.FindByIdAsync(SelectedItem!.Id);
+            _repo.Delete(entity!);
+            // WISH clean up unused address and contact
+            await _repo.SaveAllAsync();
+            await LoadItemsAsync();
+            IsInfoBoxVisible = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    [RelayCommand]
     private void ShowItemDetailsForNew()
     {
         SelectedItem = new SupplierCardDto
@@ -87,57 +147,6 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
         };
         IsInfoBoxForNewItem = true;
         IsInfoBoxVisible = true;
-    }
-
-    [RelayCommand]
-    private async Task AddSupplier()
-    {
-        try
-        {
-            if (SelectedItem == null)
-                throw new Exception("Should not be null");
-
-            var contactInfo = (await _repoContact.ListAsync(new ContactInfoSpecification())).FirstOrDefault(c => c.Email == SelectedItem.Email) ?? new ContactInfo()
-            {
-                FirstName = SelectedItem.FirstName,
-                LastName = SelectedItem.LastName,
-                Email = SelectedItem.Email,
-                Phone = SelectedItem.Phone
-            };
-
-            _repo.Add(new Supplier()
-            {
-                Name = SelectedItem.CompanyName,
-                Address = await _addressHelper.GetAddress(SelectedItem.AddressLine, SelectedItem.PostalCode, SelectedItem.City, SelectedItem.Country),
-                ContactInfo = contactInfo
-            });
-            
-            await _repo.SaveAllAsync();
-            await LoadItemsAsync();
-            IsInfoBoxVisible = false;
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
-    }
-
-    [RelayCommand]
-    private async Task RemoveSupplier()
-    {
-        try
-        {
-            var entity = await _repo.FindByIdAsync(SelectedItem!.Id);
-            _repo.Delete(entity!);
-            // WISH clean up unused address and contact
-            await _repo.SaveAllAsync();
-            await LoadItemsAsync();
-            IsInfoBoxVisible = false;
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
     }
 
     [RelayCommand]

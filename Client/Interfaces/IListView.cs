@@ -11,8 +11,12 @@ public interface IListView<TList, TCard>
     where TCard : BaseDto
 {
     bool IsInfoBoxVisible { get; set; }
+    bool IsInfoBoxForNewItem { get; set; }
     TCard? SelectedItem { get; set; }
     ObservableCollection<TList> Items { get; set; }
+    IAsyncRelayCommand SaveItemCommand { get; }
+    IAsyncRelayCommand RemoveItemCommand { get; }
+    IRelayCommand ShowItemDetailsForNewCommand { get; }
     IAsyncRelayCommand<int> ShowItemDetailsCommand { get; }
     IRelayCommand HideItemDetailsCommand { get; }
 }

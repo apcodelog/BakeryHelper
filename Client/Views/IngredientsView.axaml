@@ -73,7 +73,7 @@
                 Margin="10,0,-4,0" />
             </TextBox.InnerLeftContent>
           </TextBox>
-          <TextBox Text="{Binding SelectedItem.Price}" TextAlignment="End">
+          <TextBox Text="{Binding SelectedItem.Price}" HorizontalContentAlignment="Right">
             <TextBox.InnerLeftContent>
               <TextBlock Text="Pris"
                 VerticalAlignment="Center"
@@ -87,7 +87,7 @@
                 Margin="0,0,10,0"/>
             </TextBox.InnerRightContent>
           </TextBox>
-          <TextBox Text="{Binding SelectedItem.CurrentQuantity}" TextAlignment="End">
+          <TextBox Text="{Binding SelectedItem.CurrentQuantity}" HorizontalContentAlignment="Right">
             <TextBox.InnerLeftContent>
               <TextBlock Text="Lagersaldo"
                 VerticalAlignment="Center"
@@ -101,7 +101,7 @@
                 Margin="0,0,10,0"/>
             </TextBox.InnerRightContent>
           </TextBox>
-          <TextBox Text="{Binding SelectedItem.OrderTriggerQuantity}" TextAlignment="End">
+          <TextBox Text="{Binding SelectedItem.OrderTriggerQuantity}" HorizontalContentAlignment="Right">
             <TextBox.InnerLeftContent>
               <TextBlock Text="Beställ vid"
                 VerticalAlignment="Center"

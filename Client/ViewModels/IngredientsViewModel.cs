@@ -59,9 +59,14 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
     {
         _repo = repo;
-        _ = LoadSuppliersAsync(supplierRepo);
-        _ = LoadUnitsAsync(unitRepo);
-        _ = LoadItemsAsync();
+        Init(unitRepo, supplierRepo);
+    }
+
+    private async void Init(IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
+    {
+        await LoadSuppliersAsync(supplierRepo);
+        await LoadUnitsAsync(unitRepo);
+        await LoadItemsAsync();
     }
 
     private async Task LoadSuppliersAsync(IGenericRepository<Supplier> supplierRepo)
@@ -126,24 +131,29 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             if (!decimal.TryParse(SelectedItem.OrderTriggerQuantity, out decimal orderTriggerQuantity))
                 throw new Exception("Invalid order trigger quantity");
 
-            var entity = new Ingredient()
-            {
-                ItemNumber = SelectedItem.ItemNumber,
-                Name = SelectedItem.ProductName,
-                Price = price,
-                CurrentQuantity = currentQuantity,
-                OrderTriggerQuantity = orderTriggerQuantity,
-                Unit = SelectedItem.QuantityUnit,
-                Supplier = SelectedItem.Supplier,
-            };
-
             if (IsInfoBoxForNewItem)
             {
-                _repo.Add(entity);
+                _repo.Add(new Ingredient()
+                {
+                    ItemNumber = SelectedItem.ItemNumber,
+                    Name = SelectedItem.ProductName,
+                    Price = price,
+                    CurrentQuantity = currentQuantity,
+                    OrderTriggerQuantity = orderTriggerQuantity,
+                    Unit = SelectedItem.QuantityUnit,
+                    Supplier = SelectedItem.Supplier,
+                });
             }
             else
             {
-                entity.Id = SelectedItem.Id;
+                var entity = await _repo.FindByIdAsync(SelectedItem.Id) ?? throw new Exception("Item not found");
+                entity.ItemNumber = SelectedItem.ItemNumber;
+                entity.Name = SelectedItem.ProductName;
+                entity.Price = price;
+                entity.CurrentQuantity = currentQuantity;
+                entity.OrderTriggerQuantity = orderTriggerQuantity;
+                entity.Unit = SelectedItem.QuantityUnit;
+                entity.Supplier = SelectedItem.Supplier;
                 _repo.Update(entity);
             }
             
