@@ -1,4 +1,5 @@
 using System;
+using Core.Entities;
 
 namespace Client.DTOs;
 
@@ -9,6 +10,6 @@ public class IngredientCardDto : BaseDto
     public required string Price { get; set; }
     public required string CurrentQuantity { get; set; }
     public required string OrderTriggerQuantity { get; set; }
-    public required string QuantityUnit { get; set; }
-    public required string Supplier { get; set; }
+    public required Unit QuantityUnit { get; set; }
+    public required Supplier? Supplier { get; set; }
 }

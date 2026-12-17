@@ -22,10 +22,8 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
     
-    [ObservableProperty] 
-    [NotifyPropertyChangedFor(nameof(InfoBoxTitle))]
-    public partial bool IsInfoBoxForNewItem { get; set; } = true;
-    public string InfoBoxTitle => IsInfoBoxForNewItem ? "Ny produkt" : "Produktinformation";
+    [ObservableProperty]
+    public partial bool IsInfoBoxForNewItem { get; set; }
 
     [ObservableProperty]
     public partial IngredientCardDto? SelectedItem { get; set; }
@@ -34,16 +32,16 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     public partial ObservableCollection<IngredientListDto> Items { get; set; }
 
     [ObservableProperty]
-    public partial ObservableCollection<string> Suppliers { get; set; } = [];
+    public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
 
     [ObservableProperty]
-    public partial ObservableCollection<string> SuppliersWithAll { get; set; } = [];
+    public partial ObservableCollection<string> SupplierNamesWithAll { get; set; } = [];
 
     [ObservableProperty]
     public partial string SelectedSupplier { get; set; } = "";
 
     [ObservableProperty]
-    public partial ObservableCollection<string> Units { get; set; }
+    public partial ObservableCollection<Unit> Units { get; set; }
 
     public IngredientsViewModel()
     {
@@ -70,11 +68,10 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     {
         try
         {
-            var entities = await supplierRepo.ListAsync(new SupplierSpecification());
-            var l = new List<string>(entities.Select(c => c.Name).OrderBy(c => c));
-            Suppliers = new ObservableCollection<string>(l);
-            l.Insert(0, "Alla leverantörer");
-            SuppliersWithAll = new ObservableCollection<string>(l);
+            Suppliers = new ObservableCollection<Supplier>(await supplierRepo.ListAsync(new SupplierSpecification()));
+            List<string> l = ["Alla leverantörer"];
+            l.AddRange(Suppliers.Select(c => c.Name).OrderBy(c => c));
+            SupplierNamesWithAll = new ObservableCollection<string>(l);
         }
         catch (Exception ex)
         {
@@ -86,8 +83,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     {
         try
         {
-            var entities = await unitRepo.ListAsync(new UnitSpecification());
-            Units = new ObservableCollection<string>(entities.Select(c => c.Name));
+            Units = new ObservableCollection<Unit>(await unitRepo.ListAsync(new UnitSpecification()));
         }
         catch (Exception ex)
         {
@@ -109,19 +105,88 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
         }
     }
 
+
+    [RelayCommand]
+    private async Task SaveItem()
+    {
+        try
+        {
+            if (SelectedItem == null)
+                throw new Exception("Should not be null");
+
+            if (IsInfoBoxForNewItem && Items.Any(c => c.ItemNumber == SelectedItem.ItemNumber))
+                throw new Exception("Item number already taken");
+
+            if (!decimal.TryParse(SelectedItem.Price, out decimal price))
+                throw new Exception("Invalid price");
+
+            if (!decimal.TryParse(SelectedItem.CurrentQuantity, out decimal currentQuantity))
+                throw new Exception("Invalid current quantity");
+
+            if (!decimal.TryParse(SelectedItem.OrderTriggerQuantity, out decimal orderTriggerQuantity))
+                throw new Exception("Invalid order trigger quantity");
+
+            var entity = new Ingredient()
+            {
+                ItemNumber = SelectedItem.ItemNumber,
+                Name = SelectedItem.ProductName,
+                Price = price,
+                CurrentQuantity = currentQuantity,
+                OrderTriggerQuantity = orderTriggerQuantity,
+                Unit = SelectedItem.QuantityUnit,
+                Supplier = SelectedItem.Supplier,
+            };
+
+            if (IsInfoBoxForNewItem)
+            {
+                _repo.Add(entity);
+            }
+            else
+            {
+                entity.Id = SelectedItem.Id;
+                _repo.Update(entity);
+            }
+            
+            await _repo.SaveAllAsync();
+            await LoadItemsAsync();
+            IsInfoBoxVisible = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    [RelayCommand]
+    private async Task RemoveItem()
+    {
+        try
+        {
+            var entity = await _repo.FindByIdAsync(SelectedItem!.Id);
+            _repo.Delete(entity!);
+            await _repo.SaveAllAsync();
+            await LoadItemsAsync();
+            IsInfoBoxVisible = false;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
     [RelayCommand]
     private void ShowItemDetailsForNew()
     {
         SelectedItem = new IngredientCardDto
         {
-            Id = 100,
+            Id = 0,
             ItemNumber = "1234567",
             ProductName = "Tasty Thing",
             Price = "100",
             CurrentQuantity = "10",
             OrderTriggerQuantity = "20",
-            QuantityUnit = "frp",
-            Supplier = "Tasty Co."
+            QuantityUnit = Units.First(c => c.Name == "frp"),
+            Supplier = null
         };
         IsInfoBoxForNewItem = true;
         IsInfoBoxVisible = true;
@@ -139,6 +204,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
         {
             Console.WriteLine(ex.Message);
         }
+        IsInfoBoxForNewItem = false;
         IsInfoBoxVisible = true;
     }
     [RelayCommand]

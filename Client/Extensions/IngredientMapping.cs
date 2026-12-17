@@ -29,8 +29,8 @@ public static class IngredientMapping
             Price = i.Price.ToString(),
             CurrentQuantity = i.CurrentQuantity.ToString(),
             OrderTriggerQuantity = i.OrderTriggerQuantity.ToString(),
-            QuantityUnit = i.Unit.Name,
-            Supplier = i.Supplier?.Name ?? ""
+            QuantityUnit = i.Unit,
+            Supplier = i.Supplier
         };
     }
 }
