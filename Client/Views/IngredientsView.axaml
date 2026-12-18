@@ -15,15 +15,17 @@
     <Grid RowDefinitions="45, 30,*" Margin="10">
       <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
         <TextBlock VerticalAlignment="Center" Text="Visa produkter från" />
-        <ComboBox Width="200" ItemsSource="{Binding SupplierNamesWithAll}" SelectedItem="{Binding SelectedSupplier}">
+        <ComboBox Width="200" ItemsSource="{Binding FilterSuppliers}" SelectedItem="{Binding FilterSelectedSupplier}">
           <ComboBox.ItemTemplate>
             <DataTemplate>
-              <TextBlock Text="{Binding}" />
+              <TextBlock Text="{Binding Name}" />
             </DataTemplate>
           </ComboBox.ItemTemplate>
         </ComboBox>
         <TextBox Width="200" PlaceholderText="Skriv produktnamn" />
-        <Button Content="Sök" />
+        <Button Height="30" Command="{Binding LoadItemsCommand}">
+          <PathIcon Height="15" Data="{StaticResource RefreshIcon}" />
+        </Button>
       </StackPanel>
       <Grid Grid.Row="1" ColumnDefinitions="100, *, 150, 120, 120, 100">
         <TextBlock Grid.Column="0" Text="Artikelnr." />
@@ -133,8 +135,10 @@
             </ComboBox.SelectionBoxItemTemplate>
           </ComboBox>
 
-          <ComboBox ItemsSource="{Binding Suppliers}"
-            SelectedItem="{Binding SelectedItem.Supplier}"
+          <ComboBox ItemsSource="{Binding CardSuppliers}"
+            SelectedValue="{Binding SelectedItem.Supplier.Id}"
+            SelectedValueBinding="{Binding Id}"
+            DisplayMemberBinding="{Binding Name}"
             HorizontalAlignment="Stretch">
             <ComboBox.SelectionBoxItemTemplate>
                 <DataTemplate>
@@ -142,7 +146,7 @@
                         <TextBlock Text="Leverantör"
                                   Foreground="#808080"
                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="{Binding}"
+                        <TextBlock Grid.Column="1" Text="{Binding Name}"
                                   VerticalAlignment="Center"
                                   HorizontalAlignment="Right" />
                     </Grid>

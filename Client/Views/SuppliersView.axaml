@@ -15,7 +15,9 @@
     <Grid RowDefinitions="45, 30,*" Margin="10">
       <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
         <TextBox Width="200" PlaceholderText="Skriv företagsnamn" Text="{Binding SearchValue}" />
-        <Button Content="Sök" Command="{Binding LoadItemsCommand}" />
+        <Button Height="30" Command="{Binding LoadItemsCommand}">
+          <PathIcon Height="15" Data="{StaticResource RefreshIcon}" />
+        </Button>
       </StackPanel>
       <Grid Grid.Row="1" ColumnDefinitions="200, *, 100">
         <TextBlock Text="Företagsnamn" />

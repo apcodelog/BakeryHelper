@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
+using Client.Enums;
 using Client.Extensions;
 using Client.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -17,6 +18,7 @@ namespace Client.ViewModels;
 public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientListDto, IngredientCardDto>
 {
     private IGenericRepository<Ingredient> _repo;
+    private IGenericRepository<Supplier> _supplierRepo;
 
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
@@ -29,12 +31,15 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
 
     public ObservableCollection<IngredientListDto> Items { get; } = [];
 
-    public ObservableCollection<Supplier> Suppliers { get; } = [];
+    
+    [ObservableProperty]
+    public partial string SearchValue { get; set; } = "";
 
-    public ObservableCollection<string> SupplierNamesWithAll { get; } = [];
+    public ObservableCollection<SupplierFilterDto> FilterSuppliers { get; } = [];
+    public ObservableCollection<SupplierFilterDto> CardSuppliers { get; } = [];
 
     [ObservableProperty]
-    public partial string SelectedSupplier { get; set; } = "";
+    public partial SupplierFilterDto FilterSelectedSupplier { get; set; } = new SupplierFilterDto() { Id = null, Name = "Error", FilterType = SupplierFilterTypeEnum.ShowAllIncludingUnassigned };
 
     [ObservableProperty]
     public partial ObservableCollection<Unit> Units { get; set; }
@@ -55,12 +60,13 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
     {
         _repo = repo;
-        Init(unitRepo, supplierRepo);
+        _supplierRepo = supplierRepo;
+        Init(unitRepo);
     }
 
-    private async void Init(IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
+    private async void Init(IGenericRepository<Unit> unitRepo)
     {
-        await LoadSuppliersAsync(supplierRepo);
+        await LoadSuppliersAsync(_supplierRepo);
         await LoadUnitsAsync(unitRepo);
         await LoadItemsAsync();
     }
@@ -69,10 +75,20 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     {
         try
         {
-            Suppliers.ReplaceAll(await supplierRepo.ListAsync(new SupplierSpecification(null)));
-            List<string> l = ["Alla leverantörer"];
-            l.AddRange(Suppliers.Select(c => c.Name).OrderBy(c => c));
-            SupplierNamesWithAll.ReplaceAll(l);
+            var actualSuppliers = (await supplierRepo.ListAsync(new SupplierSpecification(null))).Select(c => c.MapToFilter());
+            
+            // Filter
+            List<SupplierFilterDto> suppliers =
+            [
+                new SupplierFilterDto{ Id = null, Name = "alla leverantörer", FilterType = SupplierFilterTypeEnum.ShowAllIncludingUnassigned },
+                new SupplierFilterDto{ Id = null, Name = "utan leverantör", FilterType = SupplierFilterTypeEnum.ShowOnlyAllUnassigned }
+            ];
+            suppliers.AddRange(actualSuppliers);
+            FilterSuppliers.ReplaceAll(suppliers);
+            FilterSelectedSupplier = FilterSuppliers[0];
+
+            // Card
+            CardSuppliers.ReplaceAll(actualSuppliers);
         }
         catch (Exception ex)
         {
@@ -97,7 +113,9 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     {
         try
         {
-            var entities = await _repo.ListAsync(new IngredientSpecification());
+            var entities = await _repo.ListAsync(
+                new IngredientSpecification(SearchValue, FilterSelectedSupplier.Id, FilterSelectedSupplier.FilterType == SupplierFilterTypeEnum.ShowOnlyAllUnassigned)
+                );
             Items.ReplaceAll(entities.Select(c => c.MapToList()));
         }
         catch (Exception ex)
@@ -127,6 +145,8 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             if (!decimal.TryParse(SelectedItem.OrderTriggerQuantity, out decimal orderTriggerQuantity))
                 throw new Exception("Invalid order trigger quantity");
 
+            Supplier? supplier = SelectedItem.Supplier.Id == null ? null : await _supplierRepo.FindByIdAsync(SelectedItem.Supplier.Id.Value);
+
             if (IsInfoBoxForNewItem)
             {
                 _repo.Add(new Ingredient()
@@ -137,7 +157,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
                     CurrentQuantity = currentQuantity,
                     OrderTriggerQuantity = orderTriggerQuantity,
                     Unit = SelectedItem.QuantityUnit,
-                    Supplier = SelectedItem.Supplier,
+                    Supplier = supplier,
                 });
             }
             else
@@ -149,7 +169,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
                 entity.CurrentQuantity = currentQuantity;
                 entity.OrderTriggerQuantity = orderTriggerQuantity;
                 entity.Unit = SelectedItem.QuantityUnit;
-                entity.Supplier = SelectedItem.Supplier;
+                entity.Supplier = supplier;
                 _repo.Update(entity);
             }
             
@@ -183,17 +203,17 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     [RelayCommand]
     private void ShowItemDetailsForNew()
     {
-        SelectedItem = new IngredientCardDto
+        SelectedItem = new Ingredient
         {
             Id = 0,
             ItemNumber = "1234567",
-            ProductName = "Tasty Thing",
-            Price = "100",
-            CurrentQuantity = "10",
-            OrderTriggerQuantity = "20",
-            QuantityUnit = Units.First(c => c.Name == "frp"),
+            Name = "Tasty Thing",
+            Price = 100,
+            CurrentQuantity = 10,
+            OrderTriggerQuantity = 20,
+            Unit = Units.First(c => c.Name == "frp"),
             Supplier = null
-        };
+        }.MapToCard();
         IsInfoBoxForNewItem = true;
         IsInfoBoxVisible = true;
     }

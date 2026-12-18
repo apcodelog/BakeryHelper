@@ -1,4 +1,3 @@
-using System;
 using Client.DTOs;
 using Core.Entities;
 
@@ -30,6 +29,16 @@ public static class SupplierMapping
             LastName = s.ContactInfo.LastName,
             Email = s.ContactInfo.Email,
             Phone = s.ContactInfo.Phone
+        };
+    }
+
+    public static SupplierFilterDto MapToFilter(this Supplier s)
+    {
+        return new SupplierFilterDto()
+        {
+            Id = s.Id,
+            Name = s.Name,
+            FilterType = Enums.SupplierFilterTypeEnum.SpecificSupplier
         };
     }
 }

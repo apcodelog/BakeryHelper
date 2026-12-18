@@ -2,8 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Client.App"
              xmlns:local="using:Client"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <StreamGeometry x:Key="RefreshIcon">M17.65,6.35A7.958,7.958 0 0,0 12,4C7.58,4 4.01,7.58 4.01,12S7.58,20 12,20C15.73,20 18.84,17.45 19.73,14H18.18C17.34,16.61 14.9,18.5 12,18.5A6.5,6.5 0 0,1 5.5,12A6.5,6.5 0 0,1 12,5.5C13.79,5.5 15.42,6.23 16.59,7.41L13.5,10.5H19.5V4.5L17.65,6.35Z</StreamGeometry>
+    </Application.Resources>
 
     <Application.DataTemplates>
         <local:ViewLocator />

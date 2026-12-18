@@ -3,11 +3,9 @@ using Core.Interfaces;
 
 namespace Core.Specifications;
 
-public class SpecificationBase<T>(Expression<Func<T, bool>>? predicate) : ISpecification<T>
+public class SpecificationBase<T>() : ISpecification<T>
 {
-    public SpecificationBase() : this(null) { }
-
-    public Expression<Func<T, bool>>? Predicate => predicate;
+    public List<Expression<Func<T, bool>>> Predicates { get; } = [];
 
     public Expression<Func<T, object>>? OrderByAscending { get; private set; }
 
@@ -16,6 +14,11 @@ public class SpecificationBase<T>(Expression<Func<T, bool>>? predicate) : ISpeci
     public List<Expression<Func<T, object>>> Includes { get; } = [];
 
     public List<string> ThenIncludes { get; } = [];
+
+    protected void AddPredicate(Expression<Func<T, bool>> predicate)
+    {
+        Predicates.Add(predicate);
+    }
 
     protected void AddInclude(Expression<Func<T, object>> expression)
     {

@@ -30,7 +30,12 @@ public static class IngredientMapping
             CurrentQuantity = i.CurrentQuantity.ToString("0.###"),
             OrderTriggerQuantity = i.OrderTriggerQuantity.ToString("0.###"),
             QuantityUnit = i.Unit,
-            Supplier = i.Supplier
+            Supplier = i.Supplier != null ? i.Supplier.MapToFilter() : new SupplierFilterDto()
+            {
+                Id = null,
+                Name = "Leverantör saknas",
+                FilterType = Enums.SupplierFilterTypeEnum.ShowOnlyAllUnassigned
+            }
         };
     }
 }
