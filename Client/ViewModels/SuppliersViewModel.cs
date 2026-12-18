@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,8 +20,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     private IGenericRepository<ContactInfo> _repoContact;
     private AddressHelper _addressHelper;
 
-    [ObservableProperty]
-    public partial ObservableCollection<SupplierListDto> Items { get; set; }
+    public ObservableCollection<SupplierListDto> Items { get; } = [];
 
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
@@ -32,6 +30,9 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     
     [ObservableProperty]
     public partial SupplierCardDto? SelectedItem { get; set; }
+
+    [ObservableProperty]
+    public partial string SearchValue { get; set; }
 
     public SuppliersViewModel()
     {
@@ -58,8 +59,8 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     {
         try
         {
-            var entities = await _repo.ListAsync(new SupplierSpecification());
-            Items = new ObservableCollection<SupplierListDto>(entities.Select(c => c.MapToList()));
+            var entities = await _repo.ListAsync(new SupplierSpecification(SearchValue));
+            Items.ReplaceAll(entities.Select(c => c.MapToList()));
         }
         catch (Exception ex)
         {

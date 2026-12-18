@@ -27,14 +27,11 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     [ObservableProperty]
     public partial IngredientCardDto? SelectedItem { get; set; }
 
-    [ObservableProperty]
-    public partial ObservableCollection<IngredientListDto> Items { get; set; }
+    public ObservableCollection<IngredientListDto> Items { get; } = [];
 
-    [ObservableProperty]
-    public partial ObservableCollection<Supplier> Suppliers { get; set; } = [];
+    public ObservableCollection<Supplier> Suppliers { get; } = [];
 
-    [ObservableProperty]
-    public partial ObservableCollection<string> SupplierNamesWithAll { get; set; } = [];
+    public ObservableCollection<string> SupplierNamesWithAll { get; } = [];
 
     [ObservableProperty]
     public partial string SelectedSupplier { get; set; } = "";
@@ -72,10 +69,10 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     {
         try
         {
-            Suppliers = new ObservableCollection<Supplier>(await supplierRepo.ListAsync(new SupplierSpecification()));
+            Suppliers.ReplaceAll(await supplierRepo.ListAsync(new SupplierSpecification(null)));
             List<string> l = ["Alla leverantörer"];
             l.AddRange(Suppliers.Select(c => c.Name).OrderBy(c => c));
-            SupplierNamesWithAll = new ObservableCollection<string>(l);
+            SupplierNamesWithAll.ReplaceAll(l);
         }
         catch (Exception ex)
         {
@@ -101,7 +98,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
         try
         {
             var entities = await _repo.ListAsync(new IngredientSpecification());
-            Items = new ObservableCollection<IngredientListDto>(entities.Select(c => c.MapToList()));
+            Items.ReplaceAll(entities.Select(c => c.MapToList()));
         }
         catch (Exception ex)
         {

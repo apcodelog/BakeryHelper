@@ -4,8 +4,10 @@ namespace Core.Specifications;
 
 public class SupplierSpecification : SpecificationBase<Supplier>
 {
-    public SupplierSpecification()
+    public SupplierSpecification(string? searchValue) : base(c =>
+        string.IsNullOrWhiteSpace(searchValue) || c.Name.ToLower().Contains(searchValue.Trim().ToLower()))
     {
+        AddOrderByAscending(c => c.Name);
         AddInclude("ContactInfo");
         AddInclude("Address.PostalCode.City.Country");
     }

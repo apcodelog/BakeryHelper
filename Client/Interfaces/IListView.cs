@@ -13,7 +13,7 @@ public interface IListView<TList, TCard>
     bool IsInfoBoxVisible { get; set; }
     bool IsInfoBoxForNewItem { get; set; }
     TCard? SelectedItem { get; set; }
-    ObservableCollection<TList> Items { get; set; }
+    ObservableCollection<TList> Items { get; }
     IAsyncRelayCommand SaveItemCommand { get; }
     IAsyncRelayCommand RemoveItemCommand { get; }
     IRelayCommand ShowItemDetailsForNewCommand { get; }
