@@ -2,8 +2,8 @@ using System;
 using Client.Enums;
 using Client.Factories;
 using Client.ViewModels;
-using Infrastructure.Helpers;
-using Infrastructure.Interfaces;
+using Core.Helpers;
+using Core.Interfaces;
 using Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 

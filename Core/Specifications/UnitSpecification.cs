@@ -1,7 +1,6 @@
-using System;
 using Core.Entities;
 
-namespace Infrastructure.Specifications;
+namespace Core.Specifications;
 
 public class UnitSpecification : SpecificationBase<Unit>
 {

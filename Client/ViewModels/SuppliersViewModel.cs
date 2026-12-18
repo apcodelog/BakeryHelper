@@ -9,9 +9,9 @@ using Client.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
-using Infrastructure.Helpers;
-using Infrastructure.Interfaces;
-using Infrastructure.Specifications;
+using Core.Helpers;
+using Core.Interfaces;
+using Core.Specifications;
 
 namespace Client.ViewModels;
 

@@ -1,5 +1,5 @@
 using Core.Entities;
-using Infrastructure.Interfaces;
+using Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;

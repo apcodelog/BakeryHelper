@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Infrastructure.Interfaces;
+using Core.Interfaces;
 
-namespace Infrastructure.Specifications;
+namespace Core.Specifications;
 
 public class SpecificationBase<T>(Expression<Func<T, bool>>? predicate) : ISpecification<T>
 {

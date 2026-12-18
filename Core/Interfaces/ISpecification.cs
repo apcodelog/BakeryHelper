@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Infrastructure.Interfaces;
+namespace Core.Interfaces;
 
 public interface ISpecification<T>
 {

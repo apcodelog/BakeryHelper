@@ -1,6 +1,6 @@
 using Core.Entities;
 
-namespace Infrastructure.Interfaces;
+namespace Core.Interfaces;
 
 public interface IGenericRepository<T> where T : EntityBase
 {

@@ -1,9 +1,8 @@
-using System;
 using Core.Entities;
-using Infrastructure.Interfaces;
-using Infrastructure.Specifications;
+using Core.Interfaces;
+using Core.Specifications;
 
-namespace Infrastructure.Helpers;
+namespace Core.Helpers;
 
 public class AddressHelper(IGenericRepository<PostalCode> postalCodeRepo, IGenericRepository<City> cityRepo, IGenericRepository<Country> countryRepo)
 {
