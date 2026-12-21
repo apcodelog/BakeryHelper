@@ -6,9 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Client.Interfaces;
 
-public interface IListView<TList, TCard> 
-    where TList : BaseDto
-    where TCard : BaseDto
+public interface IListView<TList, TCard>
 {
     bool IsInfoBoxVisible { get; set; }
     bool IsInfoBoxForNewItem { get; set; }
@@ -16,7 +14,7 @@ public interface IListView<TList, TCard>
     ObservableCollection<TList> Items { get; }
     IAsyncRelayCommand SaveItemCommand { get; }
     IAsyncRelayCommand RemoveItemCommand { get; }
-    IRelayCommand ShowItemDetailsForNewCommand { get; }
+    IAsyncRelayCommand ShowItemDetailsForNewCommand { get; }
     IAsyncRelayCommand<int> ShowItemDetailsCommand { get; }
     IRelayCommand HideItemDetailsCommand { get; }
 }

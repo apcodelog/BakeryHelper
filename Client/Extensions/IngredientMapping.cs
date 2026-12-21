@@ -29,7 +29,7 @@ public static class IngredientMapping
             Price = i.Price.ToString(),
             CurrentQuantity = i.CurrentQuantity.ToString("0.###"),
             OrderTriggerQuantity = i.OrderTriggerQuantity.ToString("0.###"),
-            QuantityUnit = i.Unit,
+            Unit = i.Unit.MapToDropdownList(),
             Supplier = i.Supplier != null ? i.Supplier.MapToFilter() : new SupplierFilterDto()
             {
                 Id = null,

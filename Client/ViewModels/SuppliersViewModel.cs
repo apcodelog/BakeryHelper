@@ -42,7 +42,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
             new SupplierListDto{ Id = 2, CompanyName = "Company B", Email = "doe@companyb.example" },
             new SupplierListDto{ Id = 3, CompanyName = "Company C", Email = "steve@companyc.example"}
         ];
-        ShowItemDetailsForNew();
+        _ = ShowItemDetailsForNew();
     }
 
     public SuppliersViewModel(IGenericRepository<Supplier> repo, IGenericRepository<ContactInfo> repoContact, AddressHelper addressHelper)
@@ -131,7 +131,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     }
 
     [RelayCommand]
-    private void ShowItemDetailsForNew()
+    private async Task ShowItemDetailsForNew()
     {
         SelectedItem = new SupplierCardDto
         {
@@ -155,7 +155,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     {
         try
         {
-            var entity = await _repo.FindByIdAsync(id);
+            var entity = await _repo.FindByIdAsync(id) ?? throw new Exception("Item not found");
             SelectedItem = entity.MapToCard();
             IsInfoBoxForNewItem = false;
             IsInfoBoxVisible = true;

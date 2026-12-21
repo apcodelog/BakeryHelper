@@ -19,6 +19,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
 {
     private IGenericRepository<Ingredient> _repo;
     private IGenericRepository<Supplier> _supplierRepo;
+    private IGenericRepository<Unit> _unitRepo;
 
     [ObservableProperty]
     public partial bool IsInfoBoxVisible { get; set; }
@@ -42,7 +43,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     public partial SupplierFilterDto FilterSelectedSupplier { get; set; } = new SupplierFilterDto() { Id = null, Name = "Error", FilterType = SupplierFilterTypeEnum.ShowAllIncludingUnassigned };
 
     [ObservableProperty]
-    public partial ObservableCollection<Unit> Units { get; set; }
+    public partial ObservableCollection<UnitDropdownListDto> Units { get; set; }
 
     public IngredientsViewModel()
     {
@@ -54,28 +55,29 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             new IngredientListDto{ Id = 3, ItemNumber = "3333", ProductName = "Mjöl", Supplier="Saknas", CurrentQuantity = "4 frp", Status = "Bör beställas" }
         ];
 
-        ShowItemDetailsForNew();
+        _ = ShowItemDetailsForNew();
     }
 
     public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
     {
         _repo = repo;
         _supplierRepo = supplierRepo;
-        Init(unitRepo);
+        _unitRepo = unitRepo;
+        Init();
     }
 
-    private async void Init(IGenericRepository<Unit> unitRepo)
+    private async void Init()
     {
-        await LoadSuppliersAsync(_supplierRepo);
-        await LoadUnitsAsync(unitRepo);
+        await LoadSuppliersAsync();
+        await LoadUnitsAsync();
         await LoadItemsAsync();
     }
 
-    private async Task LoadSuppliersAsync(IGenericRepository<Supplier> supplierRepo)
+    private async Task LoadSuppliersAsync()
     {
         try
         {
-            var actualSuppliers = (await supplierRepo.ListAsync(new SupplierSpecification(null))).Select(c => c.MapToFilter());
+            var actualSuppliers = (await _supplierRepo.ListAsync(new SupplierSpecification(null))).Select(c => c.MapToFilter());
             
             // Filter
             List<SupplierFilterDto> suppliers =
@@ -96,11 +98,15 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
         }
     }
 
-    private async Task LoadUnitsAsync(IGenericRepository<Unit> unitRepo)
+    private async Task LoadUnitsAsync()
     {
         try
         {
-            Units = new ObservableCollection<Unit>(await unitRepo.ListAsync(new UnitSpecification()));
+            Units = new ObservableCollection<UnitDropdownListDto>
+            (
+                (await _unitRepo.ListAsync(new UnitSpecification()))
+                .Select(c => c.MapToDropdownList())
+            );
         }
         catch (Exception ex)
         {
@@ -145,6 +151,8 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             if (!decimal.TryParse(SelectedItem.OrderTriggerQuantity, out decimal orderTriggerQuantity))
                 throw new Exception("Invalid order trigger quantity");
 
+            Unit unit = await _unitRepo.FindByIdAsync(SelectedItem.Unit.Id) ?? throw new Exception("Invalid unit");
+
             Supplier? supplier = SelectedItem.Supplier.Id == null ? null : await _supplierRepo.FindByIdAsync(SelectedItem.Supplier.Id.Value);
 
             if (IsInfoBoxForNewItem)
@@ -156,7 +164,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
                     Price = price,
                     CurrentQuantity = currentQuantity,
                     OrderTriggerQuantity = orderTriggerQuantity,
-                    Unit = SelectedItem.QuantityUnit,
+                    Unit = unit,
                     Supplier = supplier,
                 });
             }
@@ -168,7 +176,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
                 entity.Price = price;
                 entity.CurrentQuantity = currentQuantity;
                 entity.OrderTriggerQuantity = orderTriggerQuantity;
-                entity.Unit = SelectedItem.QuantityUnit;
+                entity.Unit = unit;
                 entity.Supplier = supplier;
                 _repo.Update(entity);
             }
@@ -201,8 +209,11 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     }
 
     [RelayCommand]
-    private void ShowItemDetailsForNew()
+    private async Task ShowItemDetailsForNew()
     {
+        var unit = (await _unitRepo.ListAsync(new UnitSpecification())).FirstOrDefault(c => c.Name == "frp") ??
+                    throw new Exception("Default unit 'frp' not found");
+
         SelectedItem = new Ingredient
         {
             Id = 0,
@@ -211,7 +222,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
             Price = 100,
             CurrentQuantity = 10,
             OrderTriggerQuantity = 20,
-            Unit = Units.First(c => c.Name == "frp"),
+            Unit = unit,
             Supplier = null
         }.MapToCard();
         IsInfoBoxForNewItem = true;
@@ -223,7 +234,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     {
         try
         {
-            var entity = await _repo.FindByIdAsync(id);
+            var entity = await _repo.FindByIdAsync(id) ?? throw new Exception("Item not found");
             SelectedItem = entity.MapToCard();
         }
         catch (Exception ex)

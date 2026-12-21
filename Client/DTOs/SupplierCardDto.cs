@@ -2,8 +2,9 @@ using System;
 
 namespace Client.DTOs;
 
-public class SupplierCardDto : BaseDto
+public class SupplierCardDto
 {
+    public int Id { get; set; }
     public required string CompanyName { get; set; }
     public required string AddressLine { get; set; }
     public required string PostalCode { get; set; }

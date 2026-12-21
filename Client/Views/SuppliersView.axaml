@@ -39,10 +39,10 @@
       </ScrollViewer>
     </Grid>
 
-    <StackPanel IsVisible="{Binding IsInfoBoxVisible}"
+    <Grid IsVisible="{Binding IsInfoBoxVisible}"
       Background="#AD4E4E4E">
-      <Border Padding="20" Margin="200 40" Background="#4E4E4E">
-        <StackPanel>
+      <Border HorizontalAlignment="Center" VerticalAlignment="Center" Padding="20" CornerRadius="5" Background="#4E4E4E" >
+        <StackPanel Width="400">
           <TextBlock Margin="0,0,0,3" Text="Ny leveratör" IsVisible="{Binding IsInfoBoxForNewItem}" />
           <TextBlock Margin="0,0,0,3" Text="Leveratörsinformation" IsVisible="{Binding !IsInfoBoxForNewItem}" />
 
@@ -133,7 +133,7 @@
           </StackPanel>
         </StackPanel>
       </Border>
-    </StackPanel>
+    </Grid>
   </Grid>
 
 </UserControl>
