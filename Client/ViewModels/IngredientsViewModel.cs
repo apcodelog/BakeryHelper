@@ -43,8 +43,9 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     public partial SupplierFilterDto FilterSelectedSupplier { get; set; } = new SupplierFilterDto() { Id = null, Name = "Error", FilterType = SupplierFilterTypeEnum.ShowAllIncludingUnassigned };
 
     [ObservableProperty]
-    public partial ObservableCollection<UnitDropdownListDto> Units { get; set; }
+    public partial ObservableCollection<UnitDropdownListDto> Units { get; set; } = [];
 
+    /* Constructor for preview
     public IngredientsViewModel()
     {
         Items =
@@ -57,6 +58,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
 
         _ = ShowItemDetailsForNew();
     }
+    */
 
     public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
     {

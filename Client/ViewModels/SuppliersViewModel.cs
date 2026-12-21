@@ -32,8 +32,9 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     public partial SupplierCardDto? SelectedItem { get; set; }
 
     [ObservableProperty]
-    public partial string SearchValue { get; set; }
+    public partial string SearchValue { get; set; } = "";
 
+    /* Constructor for preview
     public SuppliersViewModel()
     {
         Items = 
@@ -44,6 +45,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
         ];
         _ = ShowItemDetailsForNew();
     }
+    */
 
     public SuppliersViewModel(IGenericRepository<Supplier> repo, IGenericRepository<ContactInfo> repoContact, AddressHelper addressHelper)
     {

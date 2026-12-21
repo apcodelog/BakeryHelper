@@ -1,4 +1,3 @@
-using System.Linq.Expressions;
 using Core.Entities;
 
 namespace Core.Specifications;
@@ -16,7 +15,7 @@ public class IngredientSpecification : SpecificationBase<Ingredient>
             AddPredicate(c => c.SupplierId == supplierId.Value);
 
         AddOrderByAscending(c => c.Name);
-        AddInclude(c => c.Supplier);
+        AddInclude(c => c.Supplier!);
         AddInclude(c => c.Unit);
     }
 }
