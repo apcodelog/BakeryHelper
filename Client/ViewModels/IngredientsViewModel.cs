@@ -48,6 +48,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
     /* Constructor for preview
     public IngredientsViewModel()
     {
+        PageTitle = "Ingredienser";
         Items =
         [
             new IngredientListDto{ Id = 1, ItemNumber = "1111", ProductName = "Mjök", Supplier="Fjellmat AS", CurrentQuantity = "10 frp", Status = "I lager" },
@@ -62,6 +63,7 @@ public partial class IngredientsViewModel : ViewModelBase, IListView<IngredientL
 
     public IngredientsViewModel(IGenericRepository<Ingredient> repo, IGenericRepository<Unit> unitRepo, IGenericRepository<Supplier> supplierRepo)
     {
+        PageTitle = "Ingredienser";
         _repo = repo;
         _supplierRepo = supplierRepo;
         _unitRepo = unitRepo;

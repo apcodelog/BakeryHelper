@@ -12,9 +12,11 @@
   </Design.DataContext>
 
   <Grid>
-    <Grid RowDefinitions="45, 30,*" Margin="10">
-      <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
-        <TextBlock VerticalAlignment="Center" Text="Visa produkter från" />
+    <Grid RowDefinitions="35, 45, 30,*" Margin="10">
+      <TextBlock Grid.Row="0" FontSize="18" Text="{Binding PageTitle}" />
+
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
+        <TextBlock VerticalAlignment="Center" Text="Visa ingredienser från" />
         <ComboBox Width="200" ItemsSource="{Binding FilterSuppliers}" SelectedItem="{Binding FilterSelectedSupplier}">
           <ComboBox.ItemTemplate>
             <DataTemplate>
@@ -27,7 +29,8 @@
           <PathIcon Height="15" Data="{StaticResource RefreshIcon}" />
         </Button>
       </StackPanel>
-      <Grid Grid.Row="1" ColumnDefinitions="100, *, 150, 120, 120, 100">
+
+      <Grid Grid.Row="2" ColumnDefinitions="100, *, 150, 120, 120, 100">
         <TextBlock Grid.Column="0" Text="Artikelnr." />
         <TextBlock Grid.Column="1" Text="Produktnamn" />
         <TextBlock Grid.Column="2" Text="Leverantör" />
@@ -35,7 +38,8 @@
         <TextBlock Grid.Column="4" Text="Status" />
         <Button Grid.Column="5" Content="+" Command="{Binding ShowItemDetailsForNewCommand}" />
       </Grid>
-      <ScrollViewer Grid.Row="2">
+
+      <ScrollViewer Grid.Row="3">
         <ItemsControl ItemsSource="{Binding Items}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>

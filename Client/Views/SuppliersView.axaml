@@ -12,19 +12,23 @@
   </Design.DataContext>
 
   <Grid>
-    <Grid RowDefinitions="45, 30,*" Margin="10">
-      <StackPanel Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
+    <Grid RowDefinitions="35, 45, 30,*" Margin="10">
+      <TextBlock Grid.Row="0" FontSize="18" Text="{Binding PageTitle}" />
+
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0 0 0 15">
         <TextBox Width="200" PlaceholderText="Skriv företagsnamn" Text="{Binding SearchValue}" />
         <Button Height="30" Command="{Binding LoadItemsCommand}">
           <PathIcon Height="15" Data="{StaticResource RefreshIcon}" />
         </Button>
       </StackPanel>
-      <Grid Grid.Row="1" ColumnDefinitions="200, *, 100">
+
+      <Grid Grid.Row="2" ColumnDefinitions="200, *, 100">
         <TextBlock Text="Företagsnamn" />
         <TextBlock Grid.Column="1" Text="E-post kontaktperson" />
         <Button Grid.Column="2" Content="+" Command="{Binding ShowItemDetailsForNewCommand}" />
       </Grid>
-      <ScrollViewer Grid.Row="2">
+
+      <ScrollViewer Grid.Row="3">
         <ItemsControl ItemsSource="{Binding Items}">
           <ItemsControl.ItemTemplate>
             <DataTemplate>

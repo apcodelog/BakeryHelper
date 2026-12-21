@@ -8,6 +8,7 @@ namespace Client.Interfaces;
 
 public interface IListView<TList, TCard>
 {
+    string PageTitle { get; set; }
     bool IsInfoBoxVisible { get; set; }
     bool IsInfoBoxForNewItem { get; set; }
     TCard? SelectedItem { get; set; }

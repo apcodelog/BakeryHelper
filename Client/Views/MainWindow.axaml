@@ -17,11 +17,11 @@
 
     <Panel Background="#FF161616">
         <Grid ColumnDefinitions="150,*">
-            <Border Background="#1D1D1D" Padding="10">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="Bakery Helper" />
-                    <Button Content="Ingredienser" Command="{Binding GoToIngredientsCommand}" />
-                    <Button Content="Leverantörer" Command="{Binding GoToSuppliersCommand}" />
+            <Border Background="#1D1D1D">
+                <StackPanel Spacing="10" Margin="10">
+                    <TextBlock Margin="0 10" Text="Bakery Helper" HorizontalAlignment="Center" />
+                    <Button HorizontalAlignment="Stretch" Content="Ingredienser" Command="{Binding GoToIngredientsCommand}" />
+                    <Button HorizontalAlignment="Stretch" Content="Leverantörer" Command="{Binding GoToSuppliersCommand}" />
                 </StackPanel>
             </Border>
             <UserControl Grid.Column="1" Content="{Binding CurrentView}" />

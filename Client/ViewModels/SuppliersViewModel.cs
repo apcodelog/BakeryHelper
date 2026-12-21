@@ -34,9 +34,10 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
     [ObservableProperty]
     public partial string SearchValue { get; set; } = "";
 
-    /* Constructor for preview
+    /* Constructor for preview 
     public SuppliersViewModel()
     {
+        PageTitle = "Leverantörer";
         Items = 
         [
             new SupplierListDto{ Id = 1, CompanyName = "Company A", Email = "joe@companya.example" },
@@ -49,6 +50,7 @@ public partial class SuppliersViewModel : ViewModelBase, IListView<SupplierListD
 
     public SuppliersViewModel(IGenericRepository<Supplier> repo, IGenericRepository<ContactInfo> repoContact, AddressHelper addressHelper)
     {
+        PageTitle = "Leverantörer";
         Items = [];
         _repo = repo;
         _repoContact = repoContact;

@@ -4,5 +4,5 @@ namespace Client.ViewModels;
 
 public partial class ViewModelBase : ObservableObject
 {
-    public string PageTitle { get; set; } = "Page not found";
+    public string PageTitle { get; set; } = "Page title not found";
 }
